@@ -1,0 +1,1 @@
+export { whiteboardsManifest } from './manifest'

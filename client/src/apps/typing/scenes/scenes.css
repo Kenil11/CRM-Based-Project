@@ -1,0 +1,45 @@
+.ns-keyboard {
+  aspect-ratio: 340 / 114;
+  filter: drop-shadow(0 4px 4px hsl(var(--ink) / .1));
+}
+.ns-keytop { fill: hsl(var(--panel)); }
+.ns-keytop text { fill: hsl(var(--ink)); }
+.ns-keyboard [data-tone="function"] .ns-keytop { fill: hsl(var(--brand-soft)); }
+.ns-keyboard [data-tone="accent"] .ns-keytop,
+.ns-keyboard [data-pressed] .ns-keytop { fill: hsl(var(--brand)); }
+.ns-keyboard [data-tone="accent"] text,
+.ns-keyboard [data-pressed] text { fill: hsl(var(--brand-contrast)); }
+.ns-keyboard [data-pressed] .ns-keytop { transform: translate(.68px, 4.2px); }
+.ns-track { --name-width: min(33%, 10rem); --speed-width: 4.25rem; }
+.ns-track li { grid-template-columns: var(--name-width) minmax(0, 1fr) var(--speed-width); height: 42px; }
+.ns-track canvas { left: var(--name-width); width: calc(100% - var(--name-width) - var(--speed-width)); }
+.ns-track-base { position: relative; background: hsl(var(--line)); border-radius: 3px; height: 6px; }
+.ns-track-base::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: -2px;
+  height: 18px;
+  width: 6px;
+  background: repeating-conic-gradient(hsl(var(--muted)) 0 25%, hsl(var(--panel)) 0 50%) 0 / 6px 6px;
+}
+.ns-track-fill { position: relative; height: 100%; border-radius: inherit; background: currentColor; }
+.ns-track-fill::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -7px;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  border: 2px solid hsl(var(--panel));
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ns-keytop { transition: transform 65ms ease-out; }
+  .ns-keyboard [data-pressed] .ns-keytop { transition-duration: 32ms; }
+  .ns-track-fill { transition: width .14s ease-out; }
+}
+:is(.ns-track, .ns-keyboard)[data-renderer="2d"] > canvas { visibility: hidden; }

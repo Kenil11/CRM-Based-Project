@@ -1,0 +1,1 @@
+export { documentsManifest } from './manifest'

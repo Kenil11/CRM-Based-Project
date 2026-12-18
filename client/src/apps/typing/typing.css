@@ -1,0 +1,86 @@
+[data-typing-test] { container: typing / inline-size; }
+[data-typing-test] .typing-accent { color: hsl(var(--brand)); }
+.dark [data-typing-test] .typing-accent,
+.dark [data-typing-test] [aria-pressed="true"].text-brand {
+  color: color-mix(in srgb, hsl(var(--brand)), hsl(var(--ink)) 25%);
+}
+
+.typing-viewport {
+  position: relative;
+  height: 4.95em;
+  margin: 1.25em 0;
+  overflow: hidden;
+  font: 500 clamp(1.15rem, 3.1cqw, 1.65rem)/1.65 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-ligatures: none;
+  cursor: text;
+  user-select: none;
+}
+.typing-text { position: relative; color: hsl(var(--muted)); }
+.typing-word {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  max-width: 100%;
+  min-height: 1.65em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.typing-word + .typing-word { margin-left: 0.65ch; }
+.typing-word > span { display: inline-block; min-width: 1ch; vertical-align: top; }
+.typing-word [data-state="correct"] { color: hsl(var(--ink)); }
+.typing-word [data-state="incorrect"] { color: hsl(var(--danger)); text-decoration: underline; text-underline-offset: 0.16em; }
+.typing-word [data-state="extra"] {
+  color: color-mix(in srgb, hsl(var(--danger)), hsl(var(--ink)) 20%);
+  text-decoration: underline double;
+  text-underline-offset: 0.16em;
+}
+.typing-word [data-state="missed"] { text-decoration: line-through; }
+.typing-input { position: absolute; inset: 0; width: 100%; height: 100%; resize: none; opacity: 0; cursor: text; font-size: 16px; }
+.typing-caret {
+  position: absolute;
+  left: 0;
+  top: 0.25em;
+  width: 2px;
+  height: 1.15em;
+  border-radius: 1px;
+  background: hsl(var(--brand));
+  pointer-events: none;
+  transition: transform 65ms ease-out;
+}
+.typing-caret.typing-rejected { background: hsl(var(--danger)); width: 4px; }
+.typing-viewport[data-active="false"] .typing-caret { animation: typing-pulse 1.2s ease-in-out infinite alternate; }
+@keyframes typing-pulse { to { opacity: 0.35; } }
+.typing-cover { position: absolute; inset: 0; backdrop-filter: blur(5px); background: hsl(var(--panel) / 0.5); }
+.typing-refocus { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); white-space: nowrap; }
+.typing-panel kbd { border: 1px solid hsl(var(--line)); border-radius: 5px; background: hsl(var(--canvas)); padding: 2px 5px; }
+.typing-panel:has(.typing-input:focus-visible) { outline: 2px solid hsl(var(--brand)); outline-offset: 2px; }
+@container typing (max-width: 38rem) {
+  .typing-modes { width: 100%; justify-content: space-between; }
+  .typing-modes button { padding-inline: 0.5rem; }
+  .typing-hero { width: 10rem; }
+  .typing-menu { width: 100%; justify-content: space-between; gap: 0; font-size: 0.79rem; }
+}
+@container typing (max-width: 24rem) {
+  .typing-modes svg { display: none; }
+  .typing-menu { font-size: 0.72rem; }
+  .typing-hero { width: 7rem; }
+  .typing-panel > div:first-child { gap: 0.6rem; }
+  .typing-panel > div:first-child > span:last-child { display: none; }
+}
+@media (max-width: 767px) {
+  body:has([data-typing-test]) { min-width: 0; }
+  body:has([data-typing-test]) aside[aria-label="Primary navigation"] { width: 3.5rem; }
+  body:has([data-typing-test]) aside[aria-label="Primary navigation"] :is(nav, div) { padding-inline: 0.25rem; }
+  body:has([data-typing-test]) aside[aria-label="Primary navigation"] a { padding-inline: 0; justify-content: center; }
+  body:has([data-typing-test]) aside[aria-label="Primary navigation"] :is(p, a > span:last-child) {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  body:has([data-typing-test]) aside[aria-label="Primary navigation"] > button { display: none; }
+  body:has([data-typing-test]) header:has(> [aria-label="Open app launcher"]) { padding-inline: 0.5rem; gap: 0.25rem; }
+  body:has([data-typing-test]) [aria-label="Open search and commands"] :is(kbd, span) { display: none; }
+  [data-typing-test] :is(input, textarea, select) { font-size: 16px; }
+  [data-typing-test] button { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-typing-test] * { animation: none !important; transition: none !important; }
+}

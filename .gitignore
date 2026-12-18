@@ -1,0 +1,31 @@
+# Dependencies and build output in all workspaces
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
+
+# Local environment settings and secrets
+.env
+.env.*
+!.env.example
+
+# Local agent instructions, plugins and task files
+.agents/
+agents/
+.*-agents/
+.claude/
+.codex/
+AGENTS.md
+CLAUDE.md
+
+# Local Git metadata when using a separate Git directory
+.git-local/
+
+# Runtime files, test reports and OS metadata
+.run/
+logs/
+*.log
+playwright-report/
+test-results/
+.DS_Store
