@@ -12,7 +12,7 @@ describe('HTTP integration surface', () => {
     expect(response.headers.get('cache-control')).toBe('no-store'); expect(await response.json()).toHaveProperty('csrfToken')
   })
   it('returns a structured 401 for protected route families', async () => {
-    for (const path of ['/api/v1/users', '/api/v1/directory/users?search=a', '/api/v1/documents', '/api/v1/whiteboards', '/api/v1/notes', '/api/v1/spreadsheets', '/api/v1/dashboard', '/api/v1/search?q=a', '/api/v1/notifications']) {
+    for (const path of ['/api/v1/users', '/api/v1/directory/users?search=a', '/api/v1/documents', '/api/v1/whiteboards', '/api/v1/notes', '/api/v1/spreadsheets', '/api/v1/calendar/events', '/api/v1/dashboard', '/api/v1/search?q=a', '/api/v1/notifications']) {
       const response = await app.request(path); expect(response.status, path).toBe(401)
       expect(await response.json()).toMatchObject({ error: { code: 'AUTH_REQUIRED' } })
     }
@@ -32,6 +32,7 @@ describe('HTTP integration surface', () => {
       ['GET', `/api/v1/notes/${id}/shares`], ['POST', `/api/v1/notes/${id}/shares`], ['PATCH', `/api/v1/notes/${id}/shares/${id}`], ['DELETE', `/api/v1/notes/${id}/shares/${id}`],
       ['GET', `/api/v1/spreadsheets/${id}`], ['PATCH', `/api/v1/spreadsheets/${id}`], ['POST', `/api/v1/spreadsheets/${id}/duplicate`], ['GET', `/api/v1/spreadsheets/${id}/export?format=csv`], ['DELETE', `/api/v1/spreadsheets/${id}`], ['POST', `/api/v1/spreadsheets/${id}/restore`],
       ['GET', `/api/v1/whiteboards/${id}`], ['PATCH', `/api/v1/whiteboards/${id}`], ['POST', `/api/v1/whiteboards/${id}/duplicate`], ['GET', `/api/v1/whiteboards/${id}/export?format=pdf`], ['DELETE', `/api/v1/whiteboards/${id}`], ['POST', `/api/v1/whiteboards/${id}/restore`],
+      ['POST', '/api/v1/calendar/events'], ['PATCH', `/api/v1/calendar/events/${id}`], ['DELETE', `/api/v1/calendar/events/${id}`],
       ['PATCH', `/api/v1/notifications/${id}`], ['POST', '/api/v1/notifications/read-all'],
     ]
     for (const [method, path] of cases) {

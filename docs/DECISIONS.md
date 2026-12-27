@@ -30,6 +30,9 @@ These decisions resolve non-blocking ambiguity in the Phase 1 brief. A change re
 | D-024 | The server owns authorization, sanitization, content-derived plain text, and notification creation; the client may predict UI state but cannot assert these fields. | Prevents client tampering and keeps CRM/API clients consistent. |
 | D-025 | Conflict control uses a document metadata revision/ETag and a note integer revision. Yjs handles document body convergence. | Applies the right concurrency model to each kind of state. |
 | D-026 | The public introduction leads to sign-in and invitation-based registration. An administrator chooses Editor or Viewer and privately shares a single-use code for a specific work email. | The workspace serves one company. Members set their own password while admins retain control over admission and roles. |
+| D-027 | Calendar events are visible only to their owner and invited people, including from company Admins. An attached file never widens access to that file. | A daily plan is personal, unlike shared team files. |
+| D-028 | Repeats are placed in the reader's local time. Ticked and removed days are stored as calendar days, so people in distant time zones may see a removed day of a late-night repeat on the neighboring date. | Keeps a 9 am habit at 9 am when clocks change, without a time zone setting. |
+| D-029 | Reminders appear inside Northstar while a tab is open. | Email and system notifications need a delivery service or browser permission, and are deferred. |
 
 ## Deferred beyond Phase 1
 

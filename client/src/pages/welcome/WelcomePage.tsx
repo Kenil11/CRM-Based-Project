@@ -11,9 +11,10 @@ const tour: Record<string, string> = {
   notes: 'Capture a thought before it slips away. Color-code your notes, pin the important ones, and share them with a teammate.',
   spreadsheets: 'Plan a budget or track a launch. Use formulas to keep totals up to date and share the sheet with your team.',
   whiteboards: 'Sketch an idea, draw a workflow, or map out a project. Keep related sketches together on separate pages.',
+  calendar: 'Plan your day by the hour. Invite teammates, set reminders, and attach the document or whiteboard you need.',
   typing: 'Take a timed typing test, track your speed and accuracy, or invite teammates to a live race.',
 }
-const tools = appModules.filter(app => app.id in tour)
+const tools = Object.keys(tour).flatMap(id => appModules.find(app => app.id === id) ?? [])
 const questions = [
   ['How do I join my team?', 'Ask an administrator for an invite code for your work email. Select Get started, enter the code, and choose a password. If you already have an account, select Sign in.'],
   ['Who can see my work?', 'Your workspace administrators can see all team content. Other members can only see files they own or that someone has shared with them.'],

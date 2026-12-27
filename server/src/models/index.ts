@@ -7,6 +7,7 @@ export { CommentThread, type CommentAnchor, type CommentThreadRecord } from './c
 export { CommentMessage, type CommentMessageRecord } from './comment-message.js'
 export { Note, type NoteColor, type NoteRecord } from './note.js'
 export { Spreadsheet, type CellAlign, type CellFormat, type SpreadsheetCell, type SpreadsheetRecord } from './spreadsheet.js'
+export { CalendarEvent, type CalendarEventRecord, type EventLinkType, type EventRepeat } from './calendar-event.js'
 export { Notification, type NotificationRecord, type NotificationResourceType, type NotificationType } from './notification.js'
 export { configureDatabaseClient, connectDatabase, disconnectDatabase, mongoose } from './database.js'
 export { type ResourceShare, type SharePermission, type StoredImage } from './shared.js'

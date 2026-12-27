@@ -2,6 +2,7 @@ import { hash } from 'bcryptjs'
 import { createHash } from 'node:crypto'
 import * as Y from 'yjs'
 import { env } from './config/env.js'
+import { CalendarEvent } from './models/calendar-event.js'
 import { CommentMessage } from './models/comment-message.js'
 import { CommentThread } from './models/comment-thread.js'
 import { connectDatabase, disconnectDatabase } from './models/database.js'
@@ -33,7 +34,7 @@ try {
   await Promise.all([
     CommentMessage.deleteMany({ threadId: { $in: previousThreads.map((thread) => thread._id) } }), CommentThread.deleteMany({ documentId: { $in: previousDocIds } }),
     DocumentVersion.deleteMany({ documentId: { $in: previousDocIds } }), YDocumentState.deleteMany({ documentId: { $in: previousDocIds } }), DocumentActivity.deleteMany({ $or: [{ documentId: { $in: previousDocIds } }, { userId: { $in: previousIds } }] }),
-    Document.deleteMany({ ownerId: { $in: previousIds } }), Note.deleteMany({ ownerId: { $in: previousIds } }), Spreadsheet.deleteMany({ ownerId: { $in: previousIds } }), Notification.deleteMany({ $or: [{ userId: { $in: previousIds } }, { actorId: { $in: previousIds } }] }), User.deleteMany({ email: { $in: emails } }),
+    Document.deleteMany({ ownerId: { $in: previousIds } }), Note.deleteMany({ ownerId: { $in: previousIds } }), Spreadsheet.deleteMany({ ownerId: { $in: previousIds } }), CalendarEvent.deleteMany({ ownerId: { $in: previousIds } }), Notification.deleteMany({ $or: [{ userId: { $in: previousIds } }, { actorId: { $in: previousIds } }] }), User.deleteMany({ email: { $in: emails } }),
   ])
   const passwordHashes = await Promise.all(Object.values(credentials).map((value) => hash(value.password, env.BCRYPT_ROUNDS)))
   const [admin, editor, viewer] = await User.create(Object.values(credentials).map((value, index) => ({ email: value.email, displayName: value.displayName, role: value.role, passwordHash: passwordHashes[index], isActive: true })))
@@ -112,7 +113,14 @@ try {
     contentHash: createHash('sha256').update(boardState).digest('hex'),
     byteLength: boardState.length,
   })
+  const today = (hour: number, minute = 0) => { const date = new Date(); date.setHours(hour, minute, 0, 0); return date }
+  const standup = await CalendarEvent.create({ ownerId: editor._id, title: 'Team standup', startsAt: today(9, 30), endsAt: today(10), color: 'blue', repeat: 'weekdays', reminderMinutes: 10, attendeeIds: [admin._id, viewer._id] })
+  await CalendarEvent.create([
+    { ownerId: editor._id, title: 'Review the planning brief', startsAt: today(11), endsAt: today(12), color: 'yellow', link: { type: 'document', id: document._id } },
+    { ownerId: admin._id, title: 'Plan the week', startsAt: today(14), endsAt: today(15), color: 'green' },
+  ])
   await Notification.create([
+    { userId: viewer._id, type: 'share', actorId: editor._id, resourceType: 'event', resourceId: standup._id, payload: { title: standup.title } },
     { userId: viewer._id, type: 'share', actorId: editor._id, resourceType: 'document', resourceId: document._id, payload: { title: document.title } },
     { userId: editor._id, type: 'mention', actorId: viewer._id, resourceType: 'document', resourceId: document._id, commentThreadId: thread._id, payload: { title: document.title } },
     { userId: viewer._id, type: 'share', actorId: editor._id, resourceType: 'note', resourceId: note._id, payload: { title: null } },

@@ -7,6 +7,7 @@ import { DocumentActivity } from '../models/document-activity.js'
 import { Note } from '../models/note.js'
 import { Notification } from '../models/notification.js'
 import { Spreadsheet } from '../models/spreadsheet.js'
+import { searchEvents } from './calendar.service.js'
 import { accessibleFilter, serializeDocuments, serializeNotes, serializeSpreadsheets, usersById } from './resources.js'
 
 export async function getDashboardData(user: AuthUser) {
@@ -138,6 +139,8 @@ export async function searchWorkspace(
       updatedAt: sheet.updatedAt.toISOString(),
     })))
   }
+
+  if (types.includes('event')) items.push(...await searchEvents(user, q.q, maxFetch))
 
   items.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))
   const visible = items.slice(offset, offset + q.limit)

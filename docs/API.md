@@ -164,12 +164,14 @@ Each array has at most 8 accessible, non-deleted resources.
 
 ### `GET /search`
 
-Authenticated. Query: `q` required 1–200, `types?=document,note`, pagination. Returns paginated discriminated results:
+Authenticated. Query: `q` required 1–200, `types?=document,note` (also `spreadsheet`, `whiteboard`, `event`), pagination. Returns paginated discriminated results:
 
 ```ts
 type SearchResult =
   | { type:'document'; id:string; title:string; excerpt:string; updatedAt:ISODate }
   | { type:'note'; id:string; excerpt:string; color:NoteColor; updatedAt:ISODate }
+  | { type:'spreadsheet'|'whiteboard'; id:string; title:string; excerpt:string; updatedAt:ISODate }
+  | { type:'event'; id:string; title:string; excerpt:string; startsAt:ISODate; allDay:boolean; updatedAt:ISODate }
 ```
 
 Excerpts are escaped plain text, max 240 characters, and contain no inaccessible data.
@@ -181,7 +183,7 @@ Authenticated. Query: pagination, `unreadOnly?=true|false`. Returns paginated:
 ```ts
 type Notification = {
   id:string; type:'mention'|'share'; actor:UserSummary;
-  resource:{type:'document'|'note';id:string;title:string|null};
+  resource:{type:'document'|'note'|'spreadsheet'|'whiteboard'|'event';id:string;title:string|null};
   commentThreadId:string|null; readAt:ISODate|null; createdAt:ISODate;
 }
 ```
@@ -440,6 +442,35 @@ Owner/Admin. Body `{ "revision"?: number }`. Restores prior pin/rank if possible
 ### Note shares
 
 `GET/POST/PATCH/DELETE /notes/:noteId/shares[/:userId]` have the same body/status/authorization rules as document shares. An effective Viewer cannot mutate notes. No note-comment endpoints exist in Phase 1.
+
+## 10a. Calendar
+
+```ts
+type CalendarEvent = {
+  id:string; title:string; notes:string; startsAt:ISODate; endsAt:ISODate; allDay:boolean;
+  color:NoteColor; repeat:'none'|'daily'|'weekdays'|'weekly'|'monthly'; repeatUntil:string|null;
+  reminderMinutes:number|null; owner:UserSummary; attendees:UserSummary[];
+  link:{type:'document'|'whiteboard'|'spreadsheet'|'note';id:string;title:string}|null;
+  doneDays:string[]; skippedDays:string[]; canEdit:boolean;
+}
+```
+
+Days are `YYYY-MM-DD`. All-day events use midnight UTC of their first and last day. Repeating events are returned once, and the client places them on each day in local time. `link` is `null` when the reader cannot open the attached file.
+
+Only the owner and invited people can see an event; company Admins have no extra access. Only the owner can change it. Company Viewers cannot create or change events.
+
+| Request | Result |
+| --- | --- |
+| `GET /calendar/events?from&to` | `{ "items": [CalendarEvent] }` for up to 62 days |
+| `POST /calendar/events` | Creates an event and notifies `attendeeIds`. Requires `title`, `startsAt`, `endsAt`. Returns 201 `{ event }` |
+| `GET /calendar/events/:eventId` | `{ event }` |
+| `PATCH /calendar/events/:eventId` | Changes any editable field and notifies newly invited people |
+| `PATCH /calendar/events/:eventId/days/:day` | Body `{ "done"?: boolean, "skipped"?: boolean }`. Ticks off or leaves out one day |
+| `DELETE /calendar/events/:eventId` | Soft delete, 204 |
+| `POST /calendar/events/:eventId/restore` | Restores a deleted event |
+| `POST /calendar/events/:eventId/leave` | Removes the invited caller from the event, 204 |
+
+An event lasts up to 31 days, or up to one day when it repeats.
 
 ## 11. Collaboration WebSocket contract
 

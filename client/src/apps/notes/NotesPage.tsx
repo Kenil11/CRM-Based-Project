@@ -21,6 +21,7 @@ import { useToast } from '../../core/toast'
 import { Button, Card, EmptyState, ErrorState, Input, InteractiveButton, LoadingState, Modal, PageHeader, Skeleton } from '../../components/ui'
 import { cn, relativeTime } from '../../lib/utils'
 import { ResizableImage } from '../documents/editor-extensions'
+import { PlanTimeButton } from '../calendar/PlanTimeButton'
 import { NoteShareDialog } from './NoteShareDialog'
 
 const colors: NoteColor[] = ['yellow', 'blue', 'green', 'pink', 'purple', 'orange', 'gray']
@@ -805,6 +806,7 @@ function NoteEditorReady({ initial, onClose }: { initial: NoteDetail; onClose: (
                 {note.isPinned ? <PinOff /> : <Pin />}
               </NoteTool>
             )}
+            {!note.isDeleted && <PlanTimeButton type="note" id={note.id} title={note.plainText || 'Sticky note'} onLeave={flushPending} className="size-8 text-slate-700 hover:bg-slate-900/10 hover:text-slate-950" />}
             {canOwn(note.effectivePermission) && !note.isDeleted && (
               <NoteTool label="Share note" onClick={() => setShare(true)}><Share2 /></NoteTool>
             )}

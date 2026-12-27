@@ -45,6 +45,7 @@ import {
   type CommentHighlightRange,
 } from './editor-extensions'
 import { InkSketch } from './InkSketchNode'
+import { PlanTimeButton } from '../calendar/PlanTimeButton'
 import { CommentsPanel, ShareDialog, VersionsPanel } from './EditorPanels'
 
 type SaveState = 'Saving' | 'Saved' | 'Offline' | 'Error'
@@ -539,6 +540,7 @@ function EditorSession({ document, collab }: { document: DocumentDetail; collab:
             </div>
           )}
           <Badge tone={editable ? 'success' : 'neutral'}>{editable ? 'Editing' : 'View only'}</Badge>
+          <PlanTimeButton type="document" id={document.id} title={document.title} />
           {canOwn(document.effectivePermission) && (
             <Button variant="secondary" size="sm" onClick={() => setShare(true)}>
               <Share2 className="size-4" />

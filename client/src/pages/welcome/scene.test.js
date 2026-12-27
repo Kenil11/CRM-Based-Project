@@ -27,7 +27,7 @@ it('keeps the poster if WebGL 2 is unavailable', () => {
   expect(mountScene(canvas, vi.fn())).toBeNull()
 })
 
-it('frames all five tour objects, pauses the animation and releases the scene', () => {
+it('frames all six tour objects, pauses the animation and releases the scene', () => {
   vi.stubGlobal('IntersectionObserver', class { observe() {} disconnect() {} })
   let draw
   vi.stubGlobal('requestAnimationFrame', callback => { draw = callback; return 1 })
@@ -38,7 +38,7 @@ it('frames all five tour objects, pauses the animation and releases the scene', 
   const ready = vi.fn()
   const control = mountScene(canvas, ready)
   control.pause(true)
-  for (const tool of [null, 'documents', 'notes', 'spreadsheets', 'whiteboards', 'typing', null]) {
+  for (const tool of [null, 'documents', 'notes', 'spreadsheets', 'whiteboards', 'calendar', 'typing', null]) {
     control.focus(tool)
     const frame = draw
     draw = null

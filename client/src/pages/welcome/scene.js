@@ -1,7 +1,7 @@
 import { DirectionalLight, HemisphereLight, MathUtils, OrthographicCamera, PCFShadowMap, Scene, Vector3, WebGLRenderer } from 'three'
 import { buildWorkspace } from './workspace-model.js'
 
-const scales = { documents: 1.38, notes: 2.52, spreadsheets: 1.85, whiteboards: 1.65, typing: 3.2 }
+const scales = { documents: 1.38, notes: 2.52, spreadsheets: 1.85, whiteboards: 1.65, typing: 3.2, calendar: 1.75 }
 
 export function mountScene(canvas, ready) {
   const context = canvas.getContext('webgl2', { antialias: true, alpha: true, powerPreference: 'low-power' })
@@ -27,8 +27,10 @@ export function mountScene(canvas, ready) {
   scene.add(root, sun, rim, fill, new HemisphereLight(0xfffaff, 0xb2a1ff, 1.81))
 
   const items = Object.entries({ body, ...tools }).map(([name, part]) => ({
-    name, part, home: part.position.clone(), target: new Vector3(), scale: 1,
+    name, part, home: part.position.clone(), target: new Vector3(), scale: name === 'calendar' ? 0 : 1,
   }))
+  tools.calendar.scale.setScalar(0)
+  tools.calendar.visible = false
   const heights = accents.map(part => part.position.y)
   let frame = 0
   let previous = 0
@@ -79,7 +81,7 @@ export function mountScene(canvas, ready) {
   function select(focus) {
     for (const item of items) {
       item.target.copy(item.home)
-      item.scale = 1
+      item.scale = item.name === 'calendar' ? 0 : 1
       if (!focus) continue
       if (item.name === focus) {
         item.target.set(0, 0, 1.2)

@@ -15,6 +15,7 @@ import { useToast } from '../../core/toast'
 import { Badge, Button, ErrorState, IconButton, LoadingState, Select } from '../../components/ui'
 import { cn, downloadBlob } from '../../lib/utils'
 import { columnIndexToLabel, evaluateSpreadsheet, toCellKey } from './formula'
+import { PlanTimeButton } from '../calendar/PlanTimeButton'
 import { SpreadsheetShareDialog } from './SpreadsheetShareDialog'
 
 type SheetSaveState = 'Saved' | 'Saving' | 'Error'
@@ -355,6 +356,7 @@ function SpreadsheetWorkspace({ initial }: { initial: SpreadsheetDetail }) {
         )}
         <div className="ml-auto flex items-center gap-1.5">
           <Badge tone={editable ? 'success' : 'neutral'}>{editable ? 'Editing' : 'View only'}</Badge>
+          <PlanTimeButton type="spreadsheet" id={initial.id} title={title} />
           {canOwn(initial.effectivePermission) && (
             <Button variant="secondary" size="sm" onClick={() => setShareOpen(true)}>
               <Share2 className="size-4" />

@@ -9,6 +9,7 @@ import { keys, queryClient } from '../core/query'
 import { useTheme } from '../core/theme'
 import { useToast } from '../core/toast'
 import type { Notification, PageInfo } from '../core/types'
+import { Reminders } from '../apps/calendar/Reminders'
 import { appModules } from '../apps/registry'
 import { Avatar, Badge, Button, IconButton, InteractiveButton, LoadingState, Modal, ToolIcon } from '../components/ui'
 import { useDismissibleLayer } from '../hooks/useDismissibleLayer'
@@ -136,6 +137,7 @@ export default function Shell() {
           </motion.div>
         </main>
       </div>
+      <Reminders />
       <AppLauncher open={launcher} onClose={() => setLauncher(false)} />
       <CommandPalette open={command} onClose={() => setCommand(false)} onNavigate={navigate} />
     </div>
@@ -226,7 +228,9 @@ function NotificationButton({ open, onOpenChange }: { open: boolean; onOpenChang
                     ? `/whiteboards/${item.resource.id}/edit`
                     : item.resource.type === 'spreadsheet'
                       ? `/spreadsheets/${item.resource.id}/edit`
-                      : `/notes?open=${item.resource.id}`
+                      : item.resource.type === 'event'
+                        ? `/calendar?event=${item.resource.id}`
+                        : `/notes?open=${item.resource.id}`
                 return (
                   <div key={item.id} className={cn('flex items-start gap-3 border-b border-line/70 p-3.5 hover:bg-canvas', !item.readAt && 'bg-brand-soft/50')}>
                     <Link
@@ -241,10 +245,10 @@ function NotificationButton({ open, onOpenChange }: { open: boolean; onOpenChang
                       <div className="min-w-0 flex-1">
                         <p className="text-sm">
                           <strong>{item.actor?.displayName ?? 'Team member'}</strong>{' '}
-                          {item.type === 'mention' ? 'mentioned you' : 'shared something with you'}
+                          {item.type === 'mention' ? 'mentioned you' : item.resource.type === 'event' ? 'invited you to an event' : 'shared something with you'}
                         </p>
                         <p className="mt-0.5 truncate text-xs text-muted">
-                          {item.resource.title ?? (item.resource.type === 'document' ? 'Document' : item.resource.type === 'whiteboard' ? 'Whiteboard' : item.resource.type === 'spreadsheet' ? 'Spreadsheet' : 'Sticky note')} · {relativeTime(item.createdAt)}
+                          {item.resource.title ?? (item.resource.type === 'document' ? 'Document' : item.resource.type === 'whiteboard' ? 'Whiteboard' : item.resource.type === 'spreadsheet' ? 'Spreadsheet' : item.resource.type === 'event' ? 'Event' : 'Sticky note')} · {relativeTime(item.createdAt)}
                         </p>
                       </div>
                     </Link>

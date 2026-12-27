@@ -208,6 +208,7 @@ body:has(.ns-public) { min-width: 0; }
 .ns-tool-icon[data-tool=notes] { --high: #ffda55; --low: #f8a425; --tilt: 7deg; color: #613700; }
 .ns-tool-icon[data-tool=spreadsheets] { --high: #55dfb0; --low: #0aa473; --tilt: -5deg; }
 .ns-tool-icon[data-tool=whiteboards] { --high: #ff9384; --low: #f35452; --tilt: 6deg; }
+.ns-tool-icon[data-tool=calendar] { --high: #ff8cc4; --low: #d6338a; --tilt: -5deg; }
 .ns-tool-icon[data-tool=typing] { --high: #af8aff; --low: #7546ef; --tilt: -6deg; }
 .ns-public button:hover .ns-tool-icon { transform: translateY(-2px) scale(1.08); }
 .ns-popover .ns-tool-icon { width: 30px; height: 30px; border-radius: 8px; }

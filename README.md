@@ -2,7 +2,7 @@
 
 # Northstar Workspace
 
-**Documents, sticky notes, spreadsheets, whiteboards and typing races for your team, in one place.**
+**A calendar, documents, sticky notes, spreadsheets, whiteboards and typing races for your team, in one place.**
 
 ![React](https://img.shields.io/badge/React_18-20232A?logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
@@ -22,12 +22,25 @@ Northstar is a full-stack workspace app. Teammates write in the same document at
 
 ## Home
 
-Start something new, open recent work, or check your pinned notes. The home page follows your light or dark theme.
+Start something new, tick off today's plan, open recent work, or check your pinned notes. The home page follows your light or dark theme.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png">
-  <img src="docs/images/home.png" alt="Home page with create tiles, recent work and pinned notes" width="100%">
+  <img src="docs/images/home.png" alt="Home page with create tiles, recent work, today's plan and pinned notes" width="100%">
 </picture>
+
+## Calendar
+
+Plan your day by the hour, then tick things off as you go.
+
+<img src="docs/images/calendar.png" alt="Week view of the calendar with a daily planner beside it" width="100%">
+
+- **See your time** by day, week or month, with today's checklist beside it.
+- **Drag to plan.** Drag across empty hours to add an event, drag it to move it, or pull its lower edge to change the length.
+- **Type to plan.** Write `3pm Call Maya` in the planner and it lands at 3 pm.
+- **Repeat** events daily, on weekdays, weekly or monthly, and set a reminder.
+- **Bring your files.** Attach a document, whiteboard, spreadsheet or note, or press **Plan time for this** inside any of them.
+- **Invite teammates.** They get a notification and see the event on their own calendar.
 
 ## Tools
 
@@ -67,7 +80,7 @@ Start something new, open recent work, or check your pinned notes. The home page
       <ul>
         <li>Search everything with <kbd>⌘ K</kbd> or <kbd>Ctrl K</kbd></li>
         <li>Share a file as an editor or viewer</li>
-        <li>Get notified when someone shares a file or mentions you</li>
+        <li>Get notified when someone shares a file, mentions you or invites you to an event</li>
         <li>Star files, and restore them from the trash</li>
         <li>Invite people with single-use codes</li>
         <li>Use a light, dark or system theme</li>
@@ -221,7 +234,7 @@ flowchart LR
 
 | Folder | Contents |
 |---|---|
-| [client/src/apps/](client/src/apps/) | The five tools, each registered through its own manifest |
+| [client/src/apps/](client/src/apps/) | The six tools, each registered through its own manifest |
 | [client/src/shell/](client/src/shell/) | Navigation, search, notifications and account menu |
 | [client/src/components/](client/src/components/) | Shared interface components |
 | [client/e2e/](client/e2e/) | Playwright browser tests |

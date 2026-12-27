@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useInfiniteQuery } from '@tanstack/react-query'
-import { FileText, Home, PenTool, Search, StickyNote, Table2 } from 'lucide-react'
+import { CalendarDays, FileText, Home, PenTool, Search, StickyNote, Table2 } from 'lucide-react'
 import { api } from '../core/api'
 import { useAuth } from '../core/auth'
 import { Button, Input, InteractiveButton, Modal, Skeleton } from '../components/ui'
@@ -13,8 +13,9 @@ type SearchResult =
   | { type: 'note'; id: string; excerpt: string; color: string; updatedAt: string }
   | { type: 'spreadsheet'; id: string; title: string; excerpt: string; updatedAt: string }
   | { type: 'whiteboard'; id: string; title: string; excerpt: string; updatedAt: string }
+  | { type: 'event'; id: string; title: string; excerpt: string; startsAt: string; allDay: boolean; updatedAt: string }
 
-type PaletteItem = { group: 'Documents' | 'Whiteboards' | 'Spreadsheets' | 'Sticky Notes' | 'Commands'; title: string; subtitle?: string; path: string; icon: typeof Home }
+type PaletteItem = { group: 'Documents' | 'Whiteboards' | 'Spreadsheets' | 'Sticky Notes' | 'Calendar' | 'Commands'; title: string; subtitle?: string; path: string; icon: typeof Home }
 
 export function CommandPalette({ open, onClose, onNavigate }: { open: boolean; onClose: () => void; onNavigate: (path: string) => void }) {
   const { user } = useAuth()
@@ -41,7 +42,7 @@ export function CommandPalette({ open, onClose, onNavigate }: { open: boolean; o
     queryKey: ['search', 'palette', debounced],
     initialPageParam: undefined as string | undefined,
     queryFn: ({ pageParam }) => {
-      const qs = new URLSearchParams({ q: debounced, types: 'document,note,spreadsheet,whiteboard', limit: '12' })
+      const qs = new URLSearchParams({ q: debounced, types: 'document,note,spreadsheet,whiteboard,event', limit: '12' })
       if (pageParam) qs.set('cursor', pageParam)
       return api<{ items: SearchResult[]; pageInfo: PageInfo }>(`/search?${qs}`)
     },
@@ -95,7 +96,16 @@ export function CommandPalette({ open, onClose, onNavigate }: { open: boolean; o
         path: `/notes?open=${item.id}`,
         icon: StickyNote,
       }))
-    return [...docItems, ...boardItems, ...sheetItems, ...noteItems]
+    const eventItems: PaletteItem[] = allResults
+      .filter((item): item is Extract<SearchResult, { type: 'event' }> => item.type === 'event')
+      .map((item) => ({
+        group: 'Calendar',
+        title: item.title,
+        subtitle: new Date(item.startsAt).toLocaleString([], item.allDay ? { dateStyle: 'medium', timeZone: 'UTC' } : { dateStyle: 'medium', timeStyle: 'short' }),
+        path: `/calendar?event=${item.id}`,
+        icon: CalendarDays,
+      }))
+    return [...docItems, ...boardItems, ...sheetItems, ...noteItems, ...eventItems]
   }, [debounced, quick, result.data])
 
   const grouped = useMemo(() => {
@@ -137,7 +147,7 @@ export function CommandPalette({ open, onClose, onNavigate }: { open: boolean; o
             if (e.key === 'Enter' && items[active]) choose(items[active].path)
           }}
           className="h-11 pl-9"
-          placeholder="Search documents, notes, and commands…"
+          placeholder="Search files, events, and commands…"
           aria-label="Search workspace"
         />
       </div>

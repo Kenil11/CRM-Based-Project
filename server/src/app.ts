@@ -13,6 +13,7 @@ import { whiteboardRoutes } from './routes/whiteboards.js'
 import { commentRoutes } from './routes/comments.js'
 import { versionRoutes } from './routes/versions.js'
 import { workspaceRoutes } from './routes/workspace.js'
+import { calendarRoutes } from './routes/calendar.js'
 import { uploadRoutes } from './routes/uploads.js'
 import { typingRoutes } from './routes/typing.js'
 
@@ -39,13 +40,14 @@ export function createApp() {
   api.use('/directory/*', requireAuth)
   api.route('/directory', directoryRoutes)
 
-  for (const path of ['/documents', '/documents/*', '/whiteboards', '/whiteboards/*', '/notes', '/notes/*', '/spreadsheets', '/spreadsheets/*', '/dashboard', '/search', '/notifications', '/notifications/*', '/uploads/*']) api.use(path, requireAuth)
+  for (const path of ['/documents', '/documents/*', '/whiteboards', '/whiteboards/*', '/notes', '/notes/*', '/spreadsheets', '/spreadsheets/*', '/calendar/*', '/dashboard', '/search', '/notifications', '/notifications/*', '/uploads/*']) api.use(path, requireAuth)
   api.route('/documents', documentRoutes)
   api.route('/documents', commentRoutes)
   api.route('/documents', versionRoutes)
   api.route('/whiteboards', whiteboardRoutes)
   api.route('/notes', noteRoutes)
   api.route('/spreadsheets', spreadsheetRoutes)
+  api.route('/calendar', calendarRoutes)
   api.route('/', workspaceRoutes)
   api.route('/uploads', uploadRoutes)
   api.use('/typing/*', requireAuth)

@@ -49,7 +49,7 @@ describe('Northstar public entry points', () => {
     await user.click(await screen.findByRole('button', { name: 'Take a tour' }))
     const strip = within(screen.getByRole('navigation', { name: 'Workspace tools' }))
     const tools = strip.getAllByRole('button')
-    expect(tools).toHaveLength(5)
+    expect(tools).toHaveLength(6)
     for (const [index, tool] of tools.entries()) {
       expect(screen.getByRole('heading', { name: tool.textContent! })).toBeTruthy()
       expect(tool.getAttribute('aria-pressed')).toBe('true')

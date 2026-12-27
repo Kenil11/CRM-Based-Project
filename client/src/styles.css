@@ -44,11 +44,13 @@
 /* One color per tool. --tool fills, --tool-ink writes, --tool-soft tints. */
 [data-tool] { --tool: #6a43ea; --tool-high: #8f6cff; --tool-on: #fff; --tool-ink: #5b35d8; --tool-soft: #ece6ff; }
 [data-tool=documents] { --tool: #2f62e0; --tool-high: #5a94ff; --tool-ink: #2453c4; --tool-soft: #dfe9ff; }
+[data-tool=calendar] { --tool: #c92a7e; --tool-high: #ff79b8; --tool-ink: #a81f68; --tool-soft: #ffe0ef; }
 [data-tool=notes] { --tool: #ffc233; --tool-high: #ffda6a; --tool-on: #4a2b00; --tool-ink: #855000; --tool-soft: #fff0c4; }
 [data-tool=spreadsheets] { --tool: #078a60; --tool-high: #2bbd8b; --tool-ink: #06704e; --tool-soft: #d6f3e7; }
 [data-tool=whiteboards] { --tool: #e0403f; --tool-high: #ff7d70; --tool-ink: #bb2c2c; --tool-soft: #ffe2de; }
 .dark [data-tool] { --tool-ink: #b9a5ff; --tool-soft: #352c5c; }
 .dark [data-tool=documents] { --tool-ink: #94b9ff; --tool-soft: #24335f; }
+.dark [data-tool=calendar] { --tool-ink: #ff9fcf; --tool-soft: #55253f; }
 .dark [data-tool=notes] { --tool-ink: #ffd569; --tool-soft: #4b3d1f; }
 .dark [data-tool=spreadsheets] { --tool-ink: #6fdcb3; --tool-soft: #1b4538; }
 .dark [data-tool=whiteboards] { --tool-ink: #ff9f95; --tool-soft: #56282c; }

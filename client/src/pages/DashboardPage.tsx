@@ -4,6 +4,7 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { Clock3, FileText, PenTool, Plus, StickyNote, Table2, type LucideIcon } from 'lucide-react'
 import { api } from '../core/api'
 import { useAuth } from '../core/auth'
+import { Today } from '../apps/calendar/Today'
 import { keys, queryClient } from '../core/query'
 import { useToast } from '../core/toast'
 import type { DocumentDetail, DocumentSummary, NoteDetail, NoteSummary, SpreadsheetDetail, SpreadsheetSummary } from '../core/types'
@@ -126,6 +127,8 @@ export default function DashboardPage() {
           )}
         </section>
 
+        <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-11 max-xl:row-start-1">
+        <Today />
         <section aria-labelledby="pinned-notes">
           <div className="flex items-baseline justify-between gap-3">
             <h2 id="pinned-notes" className="font-display text-2xl font-semibold">Pinned notes</h2>
@@ -151,6 +154,7 @@ export default function DashboardPage() {
             <p className="mt-4 rounded-2xl border border-dashed border-line p-5 text-sm leading-6 text-muted">Pin a note on your board to keep it here.</p>
           )}
         </section>
+        </div>
       </div>
     </div>
   )

@@ -2,7 +2,7 @@ import type { LucideIcon } from 'lucide-react'
 import { cn } from '../../lib/utils'
 
 /** Every workspace tool owns one color. `data-tool` sets --tool, --tool-ink and --tool-soft (see styles.css). */
-export type ToolId = 'documents' | 'notes' | 'spreadsheets' | 'whiteboards' | 'typing' | 'home' | 'admin'
+export type ToolId = 'calendar' | 'documents' | 'notes' | 'spreadsheets' | 'whiteboards' | 'typing' | 'home' | 'admin'
 
 export function ToolIcon({ tool, icon: Icon, size = 'md', className }: {
   tool: string

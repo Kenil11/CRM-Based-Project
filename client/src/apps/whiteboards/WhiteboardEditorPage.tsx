@@ -18,6 +18,7 @@ import {
 } from '../../components/ui'
 import { useDismissibleLayer } from '../../hooks/useDismissibleLayer'
 import { base64, cn, downloadBlob, fromBase64 } from '../../lib/utils'
+import { PlanTimeButton } from '../calendar/PlanTimeButton'
 import { ShareDialog, VersionsPanel } from '../documents/EditorPanels'
 import { exportInkPageToPngBlob } from './ink-render'
 import { inkColorSwatches, inkStrokeWidths, type InkPageMeta, type InkStroke, type InkTool, type PaperTemplate } from './ink-types'
@@ -459,6 +460,7 @@ function WhiteboardWorkspace({ document, collab }: { document: DocumentDetail; c
             </div>
           )}
           <Badge tone={editable ? 'success' : 'neutral'}>{editable ? 'Editing' : 'View only'}</Badge>
+          <PlanTimeButton type="whiteboard" id={document.id} title={document.title} />
           {canOwn(document.effectivePermission) && (
             <Button variant="secondary" size="sm" onClick={() => setShareOpen(true)}>
               <Share2 className="size-4" />

@@ -211,12 +211,26 @@ function keycap(parent) {
   return key
 }
 
+// Only seen on its own tour step, so the overview keeps its composition.
+function calendar(parent) {
+  const page = place(parent, new Group(), 0.2, -0.3, 1.2)
+  page.rotation.set(-0.08, -0.16, 0.08)
+  tile(page, 2.6, 2.5, 0.26, ['#dcd3f2', '#ffffff'], 0, 0, 0, 0.13, 0.06)
+  tile(page, 2.6, 0.7, 0.24, ['#c92a7e', '#ff8cc4'], 0, 0.9, 0.06, 0.13, 0.06)
+  for (const x of [-0.72, 0.72]) mesh(page, new CylinderGeometry(0.075, 0.075, 0.52, 24), '#5b35d8', x, 1.24, 0.17)
+  for (let i = 0; i < 12; i++) {
+    const color = i === 5 ? ['#c92a7e', '#ff8cc4'] : i === 2 ? '#ffd15c' : i === 8 ? '#62caa7' : '#cfc7e8'
+    tile(page, 0.4, 0.34, 0.09, color, -0.84 + (i % 4) * 0.56, 0.22 - Math.floor(i / 4) * 0.52, 0.12, 0.04, 0.02)
+  }
+  return page
+}
+
 export function buildWorkspace() {
   const root = new Group()
   const body = folder(root)
   const tools = {
     documents: documentSheet(body), spreadsheets: spreadsheet(body),
-    notes: sticky(root), whiteboards: pencil(root), typing: keycap(root),
+    notes: sticky(root), whiteboards: pencil(root), typing: keycap(root), calendar: calendar(root),
   }
   const clip = stroke(root, [
     [-0.22, 0.02], [-0.22, -0.46], [-0.14, -0.62], [0.04, -0.67], [0.21, -0.54],

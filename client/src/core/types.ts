@@ -96,7 +96,7 @@ export interface Notification {
   id: string
   type: 'mention' | 'share'
   actor: User
-  resource: { type: 'document' | 'note' | 'spreadsheet' | 'whiteboard'; id: string; title: string | null }
+  resource: { type: 'document' | 'note' | 'spreadsheet' | 'whiteboard' | 'event'; id: string; title: string | null }
   commentThreadId: string | null
   readAt: string | null
   createdAt: string
