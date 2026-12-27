@@ -1,47 +1,83 @@
+@import '@fontsource-variable/onest';
+@import '@fontsource-variable/gabarito';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --canvas: 220 25% 97%;
+  /* The folder is the app frame. The canvas is the sheet of paper inside it. */
+  --folder: 254 58% 23%;
+  --canvas: 255 45% 98%;
   --panel: 0 0% 100%;
-  --ink: 222 38% 13%;
-  --muted: 218 13% 44%;
-  --line: 220 19% 88%;
-  --brand: 252 70% 54%;
+  --ink: 254 38% 15%;
+  --muted: 252 11% 43%;
+  --line: 252 26% 89%;
+  --brand: 254 74% 54%;
   --brand-contrast: 0 0% 100%;
-  --brand-soft: 250 100% 96%;
-  --danger: 0 72% 51%;
-  --note-yellow: #fff1a8;
-  --note-blue: #ccecff;
-  --note-green: #cef2d8;
-  --note-pink: #ffd8e6;
-  --note-purple: #e5dcff;
-  --note-orange: #ffdfba;
-  --note-gray: #e5e8ee;
+  --brand-soft: 254 90% 95%;
+  --danger: 0 72% 48%;
+  --note-yellow: #ffe680;
+  --note-blue: #b5e0ff;
+  --note-green: #b5ecc6;
+  --note-pink: #ffc6da;
+  --note-purple: #d9ccff;
+  --note-orange: #ffd09b;
+  --note-gray: #dfe2ea;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
 
 .dark {
-  --canvas: 224 28% 9%;
-  --panel: 223 25% 12%;
-  --ink: 220 22% 94%;
-  --muted: 217 13% 65%;
-  --line: 222 19% 21%;
-  --brand: 252 84% 68%;
-  --brand-contrast: 224 28% 9%;
-  --brand-soft: 252 35% 18%;
-  --danger: 0 78% 63%;
+  --folder: 254 50% 20%;
+  --canvas: 253 26% 10%;
+  --panel: 253 22% 15%;
+  --ink: 252 30% 95%;
+  --muted: 252 14% 71%;
+  --line: 252 18% 25%;
+  --brand: 254 90% 75%;
+  --brand-contrast: 254 48% 10%;
+  --brand-soft: 254 36% 26%;
+  --danger: 0 84% 70%;
 }
+
+/* One color per tool. --tool fills, --tool-ink writes, --tool-soft tints. */
+[data-tool] { --tool: #6a43ea; --tool-high: #8f6cff; --tool-on: #fff; --tool-ink: #5b35d8; --tool-soft: #ece6ff; }
+[data-tool=documents] { --tool: #2f62e0; --tool-high: #5a94ff; --tool-ink: #2453c4; --tool-soft: #dfe9ff; }
+[data-tool=notes] { --tool: #ffc233; --tool-high: #ffda6a; --tool-on: #4a2b00; --tool-ink: #855000; --tool-soft: #fff0c4; }
+[data-tool=spreadsheets] { --tool: #078a60; --tool-high: #2bbd8b; --tool-ink: #06704e; --tool-soft: #d6f3e7; }
+[data-tool=whiteboards] { --tool: #e0403f; --tool-high: #ff7d70; --tool-ink: #bb2c2c; --tool-soft: #ffe2de; }
+.dark [data-tool] { --tool-ink: #b9a5ff; --tool-soft: #352c5c; }
+.dark [data-tool=documents] { --tool-ink: #94b9ff; --tool-soft: #24335f; }
+.dark [data-tool=notes] { --tool-ink: #ffd569; --tool-soft: #4b3d1f; }
+.dark [data-tool=spreadsheets] { --tool-ink: #6fdcb3; --tool-soft: #1b4538; }
+.dark [data-tool=whiteboards] { --tool-ink: #ff9f95; --tool-soft: #56282c; }
 
 * { border-color: hsl(var(--line)); }
 html { background: hsl(var(--canvas)); }
-body { margin: 0; min-width: 768px; min-height: 100vh; background: hsl(var(--canvas)); color: hsl(var(--ink)); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+body { margin: 0; min-width: 768px; min-height: 100vh; background: hsl(var(--canvas)); color: hsl(var(--ink)); font-family: theme("fontFamily.sans"); }
 button, input, select, textarea { font: inherit; }
 button { -webkit-tap-highlight-color: transparent; }
 ::selection { background: hsl(var(--brand) / .18); }
 * { scrollbar-width: thin; scrollbar-color: hsl(var(--muted) / .35) transparent; }
+
+h1, h2, h3 { letter-spacing: -.01em; }
+
+.tool-icon { background: linear-gradient(155deg, var(--tool-high), var(--tool)); color: var(--tool-on); box-shadow: inset 0 1px 1px rgb(255 255 255 / .4); }
+
+/* The active sidebar tab joins the sheet through two inverse corners. */
+.folder-tab { background: hsl(var(--canvas)); border-radius: 1rem 0 0 1rem; }
+.folder-tab::before, .folder-tab::after { content: ""; position: absolute; right: 0; width: 1rem; height: 1rem; }
+.folder-tab::before { bottom: 100%; background: radial-gradient(circle at 0 0, transparent 1rem, hsl(var(--canvas)) calc(1rem + .5px)); }
+.folder-tab::after { top: 100%; background: radial-gradient(circle at 0 100%, transparent 1rem, hsl(var(--canvas)) calc(1rem + .5px)); }
+
+/* A paper note with its bottom corner turned up. */
+.sticky-note { border-radius: .3rem .3rem 0 .3rem; box-shadow: 0 1px 2px rgb(38 22 96 / .12), 0 8px 18px rgb(38 22 96 / .1); }
+.sticky-note::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 1.5rem; height: 1.5rem; pointer-events: none;
+  background: linear-gradient(135deg, rgb(60 30 0 / .2) 48%, hsl(var(--canvas)) 50%);
+  border-top-left-radius: .35rem;
+}
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 

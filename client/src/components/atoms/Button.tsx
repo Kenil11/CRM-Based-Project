@@ -31,8 +31,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       whileTap={isDisabled ? undefined : { scale: 0.96, y: 0.5 }}
       transition={buttonSpring}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-[background-color,border-color,color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:pointer-events-none disabled:opacity-50',
-        variant === 'primary' && 'bg-brand text-brand-contrast shadow-sm hover:brightness-95',
+        'inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-[background-color,border-color,color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:pointer-events-none disabled:opacity-50',
+        variant === 'primary' && 'bg-brand text-brand-contrast hover:brightness-110',
         variant === 'secondary' && 'border border-line bg-panel text-ink hover:bg-canvas',
         variant === 'ghost' && 'text-muted hover:bg-brand-soft hover:text-ink',
         variant === 'danger' && 'bg-danger text-white shadow-sm hover:brightness-95',

@@ -251,7 +251,7 @@ function Group({ label, children, className }: { label: string; children: ReactN
   return (
     <div className={cn('relative flex shrink-0 flex-col justify-between border-r border-line px-2 pb-1', className)}>
       <div className="flex h-10 items-center gap-0.5">{children}</div>
-      <span className="mt-1 text-center text-[9px] font-medium uppercase tracking-wider text-muted">{label}</span>
+      <span className="mt-1 text-center text-[11px] text-muted">{label}</span>
     </div>
   )
 }

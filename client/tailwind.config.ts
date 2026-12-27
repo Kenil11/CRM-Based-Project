@@ -6,6 +6,7 @@ export default {
   theme: {
     extend: {
       colors: {
+        folder: 'hsl(var(--folder))',
         canvas: 'hsl(var(--canvas))',
         panel: 'hsl(var(--panel))',
         ink: 'hsl(var(--ink))',
@@ -14,7 +15,11 @@ export default {
         brand: { DEFAULT: 'hsl(var(--brand))', contrast: 'hsl(var(--brand-contrast))', soft: 'hsl(var(--brand-soft))' },
         danger: 'hsl(var(--danger))'
       },
-      boxShadow: { panel: '0 1px 2px rgb(15 23 42 / .05), 0 12px 40px rgb(15 23 42 / .08)', page: '0 12px 36px rgb(15 23 42 / .11)' },
+      fontFamily: {
+        sans: ['Onest Variable', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Gabarito Variable', 'Onest Variable', 'ui-sans-serif', 'sans-serif']
+      },
+      boxShadow: { float: '0 2px 4px rgb(38 22 96 / .06), 0 16px 44px rgb(38 22 96 / .16)', page: '0 6px 22px rgb(38 22 96 / .14)' },
       borderRadius: { xl: '1rem', '2xl': '1.35rem' },
       keyframes: { shimmer: { '100%': { transform: 'translateX(100%)' } } },
       animation: { shimmer: 'shimmer 1.5s infinite' }

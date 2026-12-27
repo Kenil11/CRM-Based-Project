@@ -5,6 +5,23 @@ coverage/
 *.tsbuildinfo
 .vite/
 
+# Package manager lockfiles and local files
+package-lock.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+.pnpm-store/
+.pnpm-debug.log*
+yarn.lock
+.yarn/
+.pnp.*
+bun.lock
+bun.lockb
+
+# Tool caches
+.npm/
+.eslintcache
+.cache/
+
 # Local environment settings and secrets
 .env
 .env.*

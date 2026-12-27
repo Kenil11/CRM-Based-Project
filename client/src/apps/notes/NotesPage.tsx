@@ -18,7 +18,7 @@ import { useAuth } from '../../core/auth'
 import { keys, queryClient } from '../../core/query'
 import { canCreate, canEdit, canOwn, type NoteColor, type NoteDetail, type NoteSummary, type Page } from '../../core/types'
 import { useToast } from '../../core/toast'
-import { Button, Card, EmptyState, ErrorState, Input, InteractiveButton, LoadingState, Modal, Skeleton } from '../../components/ui'
+import { Button, Card, EmptyState, ErrorState, Input, InteractiveButton, LoadingState, Modal, PageHeader, Skeleton } from '../../components/ui'
 import { cn, relativeTime } from '../../lib/utils'
 import { ResizableImage } from '../documents/editor-extensions'
 import { NoteShareDialog } from './NoteShareDialog'
@@ -176,20 +176,18 @@ export default function NotesPage() {
 
   return (
     <div className="mx-auto max-w-[96rem] p-7 lg:p-10">
-      <header className="flex flex-wrap items-end justify-between gap-5">
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight">{viewMode === 'trash' ? 'Notes Trash' : 'Sticky Notes'}</h1>
-          <p className="mt-2 text-sm text-muted">
-            {viewMode === 'trash' ? 'Restore deleted sticky notes back to your board.' : 'A bright little board for things you don’t want to lose.'}
-          </p>
-        </div>
-        {canCreate(user) && viewMode === 'active' && (
+      <PageHeader
+        tool="notes"
+        icon={StickyNote}
+        title={viewMode === 'trash' ? 'Notes Trash' : 'Sticky Notes'}
+        description={viewMode === 'trash' ? 'Restore deleted sticky notes back to your board.' : 'A bright little board for things you don’t want to lose.'}
+        actions={canCreate(user) && viewMode === 'active' && (
           <Button onClick={() => create.mutate()} disabled={create.isPending}>
             <Plus className="size-4" />
             New note
           </Button>
         )}
-      </header>
+      />
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <div className="relative min-w-60 flex-1">
           <Search className="absolute left-3 top-3 size-4 text-muted" />
@@ -237,7 +235,7 @@ export default function NotesPage() {
         <div className="mt-7 space-y-8">
           {pinnedNotes.length > 0 && (
             <section aria-label={showGrouped ? 'Pinned notes' : undefined}>
-              {showGrouped && <h2 className="mb-3 text-xs font-bold uppercase tracking-[.14em] text-muted">Pinned</h2>}
+              {showGrouped && <h2 className="mb-3 font-display text-xl font-semibold">Pinned</h2>}
               <NoteGrid
                 group={pinnedNotes}
                 viewMode={viewMode}
@@ -262,7 +260,7 @@ export default function NotesPage() {
           )}
           {unpinnedNotes.length > 0 && (
             <section aria-label={showGrouped ? 'Other notes' : undefined}>
-              {showGrouped && <h2 className="mb-3 text-xs font-bold uppercase tracking-[.14em] text-muted">Others</h2>}
+              {showGrouped && <h2 className="mb-3 font-display text-xl font-semibold">Others</h2>}
               <NoteGrid
                 group={unpinnedNotes}
                 viewMode={viewMode}
@@ -361,7 +359,7 @@ function NoteGrid({
 }) {
   const { user } = useAuth()
   return (
-    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(13.5rem,1fr))] gap-6">
       {group.map((note, index) => {
         const editable = viewMode === 'active' && canEdit(note.effectivePermission, user)
         const canRestore = viewMode === 'trash' && canOwn(note.effectivePermission)
@@ -450,11 +448,11 @@ function NoteCard({
       }}
       onDragEnd={onDragEnd}
       className={cn(
-        'group relative flex min-h-48 flex-col justify-between rounded-2xl p-5 text-slate-900 shadow-sm transition-shadow hover:shadow-panel',
+        'sticky-note group relative flex min-h-56 flex-col justify-between p-5 text-slate-900',
         isDragging && 'opacity-50',
         isDropTarget && 'ring-2 ring-brand ring-offset-2 ring-offset-canvas',
       )}
-      style={{ background: `var(--note-${note.color})` }}
+      style={{ background: `var(--note-${note.color})`, rotate: index % 3 === 0 ? -0.7 : index % 3 === 1 ? 0.6 : 0 }}
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1">
@@ -494,12 +492,12 @@ function NoteCard({
         onClick={onOpen}
         className="my-3 flex-1 rounded-lg text-left focus-visible:ring-slate-900"
       >
-        <p className="line-clamp-5 whitespace-pre-wrap text-sm leading-6">
+        <p className="line-clamp-5 whitespace-pre-wrap text-[15px] font-medium leading-6">
           {note.plainText || <em className="text-slate-600">Empty note</em>}
         </p>
       </InteractiveButton>
-      <div className="flex items-center justify-between gap-2 text-[11px] text-slate-600">
-        <span>{relativeTime(note.updatedAt)} · {note.owner?.displayName ?? 'Owner'}</span>
+      <div className="flex items-center justify-between gap-2 pr-5 text-xs text-slate-700">
+        <span>{note.owner?.displayName ?? 'Owner'}, {relativeTime(note.updatedAt)}</span>
         {note.imageCount > 0 && <span>{note.imageCount} image{note.imageCount > 1 ? 's' : ''}</span>}
       </div>
     </motion.article>
@@ -1038,7 +1036,7 @@ function NoteTool({ label, active, children, ...props }: { label: string; active
 
 function NotesSkeleton() {
   return (
-    <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="mt-7 grid grid-cols-[repeat(auto-fill,minmax(13.5rem,1fr))] gap-6">
       {[180, 210, 190, 220, 200, 175, 215, 195].map((height, index) => (
         <Skeleton key={index} className="w-full" style={{ height }} />
       ))}

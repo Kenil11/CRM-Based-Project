@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { motion } from 'framer-motion'
-import { Bell, Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, Compass, Grid3X3, Home, LogOut, MailOpen, Moon, Search, Settings, Sun } from 'lucide-react'
+import { Bell, Check, CheckCheck, ChevronDown, Grid3X3, Home, LogOut, MailOpen, Moon, PanelLeftClose, PanelLeftOpen, Search, Settings, Sun } from 'lucide-react'
 import { api } from '../core/api'
 import { useAuth } from '../core/auth'
 import { keys, queryClient } from '../core/query'
@@ -10,10 +10,12 @@ import { useTheme } from '../core/theme'
 import { useToast } from '../core/toast'
 import type { Notification, PageInfo } from '../core/types'
 import { appModules } from '../apps/registry'
-import { Avatar, Badge, Button, IconButton, InteractiveButton, LoadingState, Modal } from '../components/ui'
+import { Avatar, Badge, Button, IconButton, InteractiveButton, LoadingState, Modal, ToolIcon } from '../components/ui'
 import { useDismissibleLayer } from '../hooks/useDismissibleLayer'
 import { cn, relativeTime } from '../lib/utils'
 import { CommandPalette } from './command-palette'
+
+const onFolder = 'text-white/80 hover:bg-white/10 hover:text-white focus-visible:ring-white focus-visible:ring-offset-0'
 
 export default function Shell() {
   const { user, logout } = useAuth()
@@ -52,64 +54,68 @@ export default function Shell() {
     return () => window.removeEventListener('keydown', handler)
   }, [])
 
-  const width = collapsed ? 'w-[4.5rem]' : 'w-60'
   return (
-    <div className="flex h-screen overflow-hidden bg-canvas">
+    <div className="flex h-screen overflow-hidden bg-folder">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-brand focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-brand-contrast"
       >
         Skip to main content
       </a>
-      <aside className={cn('relative z-30 flex shrink-0 flex-col border-r border-line bg-panel transition-[width] duration-200 no-print', width)} aria-label="Primary navigation">
-        <div className={cn('flex h-16 items-center border-b border-line px-4', collapsed ? 'justify-center' : 'justify-between')}>
-          <Link to="/" className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
-            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand text-brand-contrast"><Compass className="size-5" /></span>
-            {!collapsed && <span className="truncate font-semibold tracking-tight">Northstar</span>}
+      <aside
+        className={cn('relative z-10 flex shrink-0 flex-col transition-[width] duration-200 no-print', collapsed ? 'w-[4.75rem]' : 'w-60')}
+        aria-label="Primary navigation"
+      >
+        <div className={cn('flex h-16 shrink-0 items-center', collapsed ? 'justify-center' : 'px-5')}>
+          <Link to="/" aria-label="Northstar" className="flex min-w-0 items-center gap-2.5 rounded-lg text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+            <svg viewBox="0 0 40 40" className="size-8 shrink-0 text-[#ffc233]" fill="currentColor" aria-hidden="true">
+              <path d="M20 0 23 13 33.5 6.5 27 17 40 20 27 23 33.5 33.5 23 27 20 40 17 27 6.5 33.5 13 23 0 20 13 17 6.5 6.5 17 13Z" />
+            </svg>
+            {!collapsed && <span className="truncate font-display text-2xl font-bold">Northstar</span>}
           </Link>
         </div>
-        <nav className="flex-1 space-y-1 overflow-y-auto p-3" aria-label="Workspace modules">
-          <SideLink to="/" icon={Home} label="Home" collapsed={collapsed} end />
-          <p className={cn('px-3 pb-1 pt-5 text-[10px] font-bold uppercase tracking-[.16em] text-muted', collapsed && 'sr-only')}>Workspace</p>
+        <nav className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto overflow-x-hidden pb-6 pl-3 pt-10" aria-label="Workspace modules">
+          <SideLink to="/" tool="home" icon={Home} label="Home" collapsed={collapsed} end />
           {appModules.filter((app) => user && app.roles.includes(user.role)).map((app) => (
-            <SideLink key={app.id} to={app.path} icon={app.icon} label={app.label} collapsed={collapsed} />
+            <SideLink key={app.id} to={app.path} tool={app.id} icon={app.icon} label={app.label} collapsed={collapsed} />
           ))}
+          {user?.role === 'admin' && (
+            <div className="mt-auto pt-6">
+              <SideLink to="/admin/users" tool="admin" icon={Settings} label="Administration" collapsed={collapsed} />
+            </div>
+          )}
         </nav>
-        {user?.role === 'admin' && (
-          <div className="border-t border-line p-3">
-            <SideLink to="/admin/users" icon={Settings} label="Administration" collapsed={collapsed} />
-          </div>
-        )}
         <InteractiveButton
           onClick={() => {
             const next = !collapsed
             setCollapsed(next)
             localStorage.setItem('northstar-sidebar', next ? 'collapsed' : 'open')
           }}
-          hoverScale={1.08}
-          tapScale={0.92}
-          className="absolute -right-3 top-20 grid size-6 place-items-center rounded-full border border-line bg-panel text-muted shadow-sm hover:text-ink"
+          hoverScale={1}
+          className={cn(
+            'mx-3 mb-4 flex h-9 shrink-0 items-center gap-3 rounded-xl text-[13px] text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-white',
+            collapsed ? 'justify-center' : 'px-4',
+          )}
           aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
-          {collapsed ? <ChevronRight className="size-3.5" /> : <ChevronLeft className="size-3.5" />}
+          {collapsed ? <PanelLeftOpen className="size-4" /> : <><PanelLeftClose className="size-4" />Collapse</>}
         </InteractiveButton>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="relative z-20 flex h-16 shrink-0 items-center gap-3 border-b border-line bg-panel/95 px-5 backdrop-blur no-print">
-          <IconButton label="Open app launcher" onClick={() => setLauncher(true)}>
+        <header className="relative z-20 flex h-16 shrink-0 items-center gap-2 pr-4 no-print">
+          <IconButton label="Open app launcher" onClick={() => setLauncher(true)} className={onFolder}>
             <Grid3X3 className="size-5" />
           </IconButton>
           <InteractiveButton
             onClick={openCommandPalette}
-            hoverY={-0.5}
-            hoverScale={1.004}
+            hoverScale={1}
             tapScale={0.99}
-            className="mx-auto flex h-10 w-full max-w-xl items-center gap-3 rounded-xl border border-line bg-canvas px-3.5 text-sm text-muted transition-colors hover:border-brand/40 hover:bg-panel"
+            className="mr-auto flex h-10 w-full max-w-md items-center gap-3 rounded-xl bg-white/10 px-3.5 text-sm text-white/80 transition-colors hover:bg-white/20 hover:text-white focus-visible:ring-white"
             aria-label="Open search and commands"
           >
-            <Search className="size-4" />
+            <Search className="size-4 shrink-0" />
             <span className="truncate">Search workspace</span>
-            <kbd className="ml-auto rounded-md border border-line bg-panel px-1.5 py-0.5 text-[10px]">⌘ K</kbd>
+            <kbd className="ml-auto rounded-md bg-white/10 px-1.5 py-0.5 font-sans text-[11px]">⌘ K</kbd>
           </InteractiveButton>
           <NotificationButton open={notifications} onOpenChange={(next) => { setNotifications(next); if (next) setProfile(false) }} />
           <ProfileMenuButton
@@ -118,13 +124,13 @@ export default function Shell() {
             onLogout={logout}
           />
         </header>
-        <main className="min-h-0 flex-1 overflow-auto" id="main-content" tabIndex={-1}>
+        <main className="mb-2.5 mr-2.5 min-h-0 flex-1 overflow-auto rounded-3xl bg-canvas focus:outline-none" id="main-content" tabIndex={-1}>
           <motion.div
             key={location.pathname}
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="min-h-full"
+            className="h-full"
           >
             <Outlet />
           </motion.div>
@@ -136,20 +142,32 @@ export default function Shell() {
   )
 }
 
-function SideLink({ to, icon: Icon, label, collapsed, end }: { to: string; icon: typeof Home; label: string; collapsed: boolean; end?: boolean }) {
+function SideLink({ to, tool, icon, label, collapsed, end }: { to: string; tool: string; icon: typeof Home; label: string; collapsed: boolean; end?: boolean }) {
   return (
     <NavLink
       to={to}
       end={end}
       title={collapsed ? label : undefined}
       className={({ isActive }) => cn(
-        'flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted transition-colors hover:bg-canvas hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
-        isActive && 'bg-brand-soft text-brand',
-        collapsed && 'justify-center px-0',
+        'relative flex h-12 shrink-0 items-center gap-3 rounded-l-2xl text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ffc233]',
+        collapsed ? 'pl-2.5' : 'px-2.5',
+        isActive ? 'font-semibold text-ink' : 'text-white/80 hover:text-white',
       )}
     >
-      <Icon className="size-[18px] shrink-0" />
-      <span className={cn('truncate', collapsed && 'sr-only')}>{label}</span>
+      {({ isActive }) => (
+        <>
+          {isActive && (
+            <motion.span
+              layoutId="folder-tab"
+              transition={{ type: 'spring', stiffness: 480, damping: 40, mass: 0.6 }}
+              className="folder-tab absolute inset-0"
+              aria-hidden="true"
+            />
+          )}
+          <ToolIcon tool={tool} icon={icon} size="sm" className="relative" />
+          <span className={cn('relative truncate', collapsed && 'sr-only')}>{label}</span>
+        </>
+      )}
     </NavLink>
   )
 }
@@ -175,7 +193,7 @@ function NotificationButton({ open, onOpenChange }: { open: boolean; onOpenChang
 
   return (
     <div ref={ref} className="relative">
-      <IconButton label="Notifications" onClick={() => onOpenChange(!open)} aria-expanded={open} aria-haspopup="dialog">
+      <IconButton label="Notifications" className={onFolder} onClick={() => onOpenChange(!open)} aria-expanded={open} aria-haspopup="dialog">
         <Bell className="size-5" />
         {Boolean(result.data?.unreadCount) && (
           <span className="absolute right-1 top-1 min-w-4 rounded-full bg-danger px-1 text-[9px] leading-4 text-white">
@@ -184,7 +202,7 @@ function NotificationButton({ open, onOpenChange }: { open: boolean; onOpenChang
         )}
       </IconButton>
       {open && (
-        <div role="dialog" aria-label="Notifications" className="absolute right-0 top-12 w-96 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-line bg-panel shadow-panel">
+        <div role="dialog" aria-label="Notifications" className="absolute right-0 top-12 w-96 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-line bg-panel text-ink shadow-float">
           <header className="flex items-center justify-between border-b border-line px-4 py-3">
             <div>
               <p className="font-semibold">Notifications</p>
@@ -257,13 +275,13 @@ function ProfileMenuButton({ open, onOpenChange, onLogout }: { open: boolean; on
     <div ref={ref} className="relative">
       <InteractiveButton
         onClick={() => onOpenChange(!open)}
-        className="flex items-center gap-2 rounded-lg p-1.5 hover:bg-canvas"
+        className="flex items-center gap-2 rounded-xl p-1.5 text-white/80 hover:bg-white/10 hover:text-white focus-visible:ring-white"
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label="User menu"
       >
-        <Avatar name={user?.displayName ?? ''} src={user?.avatarUrl} />
-        <ChevronDown className="size-3.5 text-muted" />
+        <Avatar name={user?.displayName ?? ''} src={user?.avatarUrl} className="ring-0" />
+        <ChevronDown className="size-3.5" />
       </InteractiveButton>
       {open && (
         <motion.div
@@ -272,7 +290,7 @@ function ProfileMenuButton({ open, onOpenChange, onLogout }: { open: boolean; on
           initial={{ opacity: 0, scale: 0.96, y: -4 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ type: 'spring', stiffness: 520, damping: 32, mass: 0.45 }}
-          className="origin-top-right absolute right-0 top-12 w-64 rounded-2xl border border-line bg-panel p-2 shadow-panel"
+          className="origin-top-right absolute right-0 top-12 w-64 rounded-2xl border border-line bg-panel p-2 text-ink shadow-float"
         >
           <div className="border-b border-line p-3">
             <p className="truncate text-sm font-semibold">{user?.displayName}</p>
@@ -280,14 +298,14 @@ function ProfileMenuButton({ open, onOpenChange, onLogout }: { open: boolean; on
             <Badge className="mt-2 capitalize" tone="brand">{user?.role}</Badge>
           </div>
           <div className="p-1.5">
-            <p className="px-2 pb-1 pt-2 text-[10px] font-bold uppercase tracking-wider text-muted">Appearance</p>
+            <p className="px-2 pb-1 pt-2 text-xs font-medium text-muted">Appearance</p>
             <div className="grid grid-cols-3 gap-1">
               {(['light', 'dark', 'system'] as const).map((value) => (
                 <InteractiveButton
                   key={value}
                   onClick={() => setTheme(value)}
                   aria-pressed={theme === value}
-                  className={cn('flex flex-col items-center gap-1 rounded-lg p-2 text-[10px] capitalize text-muted hover:bg-canvas', theme === value && 'bg-brand-soft text-brand')}
+                  className={cn('flex flex-col items-center gap-1 rounded-lg p-2 text-xs capitalize text-muted hover:bg-canvas', theme === value && 'bg-brand-soft text-brand')}
                 >
                   {value === 'light' ? <Sun className="size-4" /> : value === 'dark' ? <Moon className="size-4" /> : <Settings className="size-4" />}
                   {value}
@@ -321,11 +339,10 @@ function AppLauncher({ open, onClose }: { open: boolean; onClose: () => void }) 
             key={app.id}
             to={app.path}
             onClick={onClose}
-            className="group rounded-xl border border-line p-4 text-center hover:border-brand/30 hover:bg-brand-soft/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            data-tool={app.id}
+            className="group flex flex-col items-center rounded-2xl bg-[var(--tool-soft)] p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
-            <span className="mx-auto grid size-11 place-items-center rounded-xl bg-brand-soft text-brand transition-transform group-hover:scale-105">
-              <app.icon className="size-5" />
-            </span>
+            <ToolIcon tool={app.id} icon={app.icon} size="lg" className="transition-transform group-hover:-translate-y-0.5" />
             <p className="mt-2 text-sm font-semibold">{app.label}</p>
           </Link>
         ))}

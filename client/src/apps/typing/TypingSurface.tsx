@@ -89,7 +89,7 @@ export function TypingSurface({ text, settings, keyboard, onRestart, onFinish, r
     settings.noBackspace ? 'Space locks a word. Backspace is off.' : 'Space locks a word. Backspace edits the current word.'
   const mode = settings.customText ? 'Custom text' : settings.mode
   return (
-    <Card className="typing-panel relative p-5 shadow-panel sm:p-7 lg:p-9">
+    <Card className="typing-panel relative p-5 shadow-float sm:p-7 lg:p-9">
       <div className="flex items-center gap-5 tabular-nums">
         <div className="flex items-baseline gap-1.5">
           <span className="typing-accent text-3xl font-semibold tracking-tight" ref={remaining} />

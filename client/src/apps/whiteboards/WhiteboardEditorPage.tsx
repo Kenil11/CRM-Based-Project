@@ -428,7 +428,7 @@ function WhiteboardWorkspace({ document, collab }: { document: DocumentDetail; c
         <IconButton label="Back to whiteboards" onClick={() => navigate('/whiteboards')}>
           <ArrowLeft className="size-4" />
         </IconButton>
-        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-300">
+        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--tool-soft)] text-[var(--tool-ink)]" data-tool="whiteboards">
           <PenTool className="size-4" />
         </span>
         <input

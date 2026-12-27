@@ -46,7 +46,7 @@ export function Modal({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.14 }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#150b38]/60 p-4"
       onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}
     >
       <motion.div
@@ -59,7 +59,7 @@ export function Modal({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.55 }}
         className={cn(
-          'max-h-[88vh] w-full overflow-auto rounded-2xl border border-line bg-panel shadow-panel',
+          'max-h-[88vh] w-full overflow-auto rounded-3xl border border-line bg-panel shadow-float',
           size === 'sm' && 'max-w-sm',
           size === 'md' && 'max-w-lg',
           size === 'lg' && 'max-w-3xl',
@@ -67,7 +67,7 @@ export function Modal({
       >
         <header className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
           <div>
-            <h2 id={titleId} className="font-semibold text-ink">{title}</h2>
+            <h2 id={titleId} className="font-display text-xl font-semibold leading-tight text-ink">{title}</h2>
             {description && <p id={descId} className="mt-1 text-sm text-muted">{description}</p>}
           </div>
           <IconButton label="Close dialog" onClick={onClose}>

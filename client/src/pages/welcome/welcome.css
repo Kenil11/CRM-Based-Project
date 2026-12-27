@@ -13,7 +13,8 @@ body:has(.ns-public) { min-width: 0; }
   min-height: 100vh;
   min-height: 100svh;
   overflow: clip;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-family: "Onest Variable", system-ui, sans-serif;
+  --folder-frame: hsl(var(--folder));
   -webkit-font-smoothing: antialiased;
 }
 .dark .ns-public {
@@ -30,8 +31,24 @@ body:has(.ns-public) { min-width: 0; }
 .ns-welcome {
   display: grid;
   grid-template-rows: auto 1fr auto;
-  background: radial-gradient(ellipse 47% 59% at 78% 48%, var(--wash), transparent), var(--surface);
+  background: var(--folder-frame);
 }
+/* The same sheet-in-a-folder frame as the signed-in workspace. */
+.ns-welcome::before {
+  content: "";
+  grid-area: 2 / 1 / 4 / 2;
+  margin: 0 10px 10px;
+  border-radius: 32px;
+  background: var(--surface);
+}
+.ns-welcome > .ns-header { grid-area: 1 / 1; }
+.ns-welcome > .ns-hero { grid-area: 2 / 1; }
+.ns-welcome > .ns-tool-strip { grid-area: 3 / 1; }
+.ns-welcome > * { position: relative; }
+.ns-welcome .ns-header { color: white; }
+.ns-welcome .ns-header .ns-brand svg, .ns-auth .ns-brand svg { color: #ffc233; }
+.ns-welcome .ns-popover { color: #191828; }
+.dark .ns-welcome .ns-popover { color: #f8f7ff; }
 .ns-header, .ns-hero, .ns-tool-strip { width: var(--width); margin-inline: auto; }
 .ns-header, .ns-brand, .ns-nav, .ns-account, .ns-tools-toggle, .ns-cta, .ns-action,
 .ns-back, .ns-tool-strip, .ns-tool-strip button, .ns-popover button { display: flex; align-items: center; }
@@ -39,16 +56,19 @@ body:has(.ns-public) { min-width: 0; }
   position: relative;
   z-index: 3;
   justify-content: space-between;
-  min-height: clamp(86px, 12vh, 116px);
+  min-height: 84px;
   font-size: 15px;
   letter-spacing: -.02em;
   font-weight: 550;
 }
-.ns-brand { width: fit-content; font-size: 26px; letter-spacing: -.055em; font-weight: 740; gap: 9px; }
+.ns-brand { width: fit-content; font-size: 26px; font-family: "Gabarito Variable", sans-serif; font-weight: 700; gap: 9px; }
 .ns-brand svg { width: 39px; height: 39px; color: var(--purple); }
 .ns-nav { position: relative; gap: clamp(24px, 3vw, 52px); }
-.ns-nav > button { padding: 10px 2px; color: var(--copy); }
-.ns-nav [aria-current], .ns-nav > button:hover, .ns-account > a:first-child:hover, .ns-nav [aria-expanded=true] { color: var(--purple); }
+.ns-nav > button { padding: 10px 2px; color: #ffffffc7; }
+.ns-nav [aria-current], .ns-nav > button:hover, .ns-nav [aria-expanded=true] { color: white; }
+.ns-account > a:first-child:hover { text-decoration: underline; text-underline-offset: 5px; }
+.ns-header :is(a,button):focus-visible { outline-color: #ffc233; }
+.ns-popover button:focus-visible { outline-color: var(--purple); }
 .ns-tools-toggle { gap: 6px; }
 .ns-chevron, .ns-dialog summary svg { transition: transform .22s; }
 .ns-tools-toggle[aria-expanded=true] .ns-chevron, .ns-dialog details[open] svg { transform: rotate(180deg); }
@@ -84,8 +104,7 @@ body:has(.ns-public) { min-width: 0; }
 .ns-action:hover { transform: translateY(-2px); }
 .ns-action:active { transform: scale(.98); }
 .ns-action:hover svg:last-child { transform: translateX(3px); }
-.ns-dark { background: #201f30; color: white; height: 45px; font-size: 14px; padding: 0 21px; gap: 9px; }
-.dark .ns-dark { color: #1b1928; background: #f9f8ff; }
+.ns-dark { background: #ffc233; color: #351f00; height: 45px; font-size: 14px; padding: 0 21px; gap: 9px; }
 .ns-primary { background: #6640e9; color: white; box-shadow: inset 0 1px 1px #ffffff47, 0 6px 16px #5930eb2b; }
 .ns-primary:hover { background: #5731dd; box-shadow: 0 9px 25px #5930eb40; }
 .ns-outline { background: var(--surface); border: 1px solid var(--rule); box-shadow: 0 2px 4px #10082b05; }
@@ -98,16 +117,15 @@ body:has(.ns-public) { min-width: 0; }
 }
 .ns-copy { z-index: 1; animation: ns-up .42s ease-out; }
 .ns-copy h1 {
-  font-weight: 700;
-  font-size: clamp(58px, 6.55vw, 100px);
-  line-height: 1.045;
-  letter-spacing: -.075em;
-  margin-left: -.048em;
+  font-family: "Gabarito Variable", sans-serif;
+  font-weight: 800;
+  font-size: clamp(62px, 7.4vw, 116px);
+  line-height: .98;
+  letter-spacing: -.025em;
   white-space: nowrap;
 }
-.ns-copy h1 span { color: var(--purple); }
 .ns-copy em { font-style: normal; position: relative; display: inline-block; }
-.ns-copy em svg { position: absolute; width: 102%; height: .21em; top: 100%; left: -3%; fill: currentColor; transform: rotate(-2deg); }
+.ns-copy em svg { position: absolute; width: 102%; height: .21em; top: 100%; left: -3%; fill: #ffc233; transform: rotate(-2deg); }
 .ns-copy p {
   color: var(--copy);
   font-size: clamp(17px, 1.45vw, 22px);
@@ -174,7 +192,7 @@ body:has(.ns-public) { min-width: 0; }
 .ns-tool-strip :is(button:hover, button[aria-pressed=true]) { color: var(--purple); background: var(--wash); }
 .ns-tool-icon {
   --high: #66afff;
-  --low: #3266e7;
+  --low: #2f62e0;
   --tilt: -7deg;
   display: inline-grid;
   place-items: center;
@@ -198,14 +216,13 @@ body:has(.ns-public) { min-width: 0; }
 .ns-dialog::backdrop { background: #160e344d; backdrop-filter: blur(7px); }
 .ns-dialog > div { padding: clamp(24px, 4vw, 38px); }
 .ns-dialog button { float: right; padding: 6px; border-radius: 50%; background: var(--wash); }
-.ns-dialog h2 { font-size: 26px; font-weight: 700; letter-spacing: -.04em; margin-bottom: 20px; }
+.ns-dialog h2 { font-family: "Gabarito Variable", sans-serif; font-size: 28px; font-weight: 700; margin-bottom: 20px; }
 .ns-dialog summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 600; cursor: pointer; padding-block: 17px; border-top: 1px solid var(--rule); }
 .ns-dialog summary svg { flex-shrink: 0; }
 .ns-dialog p { color: var(--copy); font-size: 15px; line-height: 1.55; margin-bottom: 20px; }
 
 @keyframes ns-up { from { opacity: 0; transform: translateY(12px); } }
 @media (min-aspect-ratio: 5 / 3) and (min-width: 901px) {
-  .ns-header { min-height: clamp(72px, 11vh, 106px); }
   .ns-hero { padding-block: 4px 19px; }
   .ns-hero .ns-art { width: min(108%, max(420px, 80vh), 760px); }
   .ns-tool-strip { padding-block: clamp(16px, 3.1vh, 41px); }

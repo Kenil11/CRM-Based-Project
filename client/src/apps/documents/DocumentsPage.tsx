@@ -8,7 +8,7 @@ import { useAuth } from '../../core/auth'
 import { keys, queryClient } from '../../core/query'
 import { canCreate, canOwn, type DocumentDetail, type DocumentSummary, type Page } from '../../core/types'
 import { useToast } from '../../core/toast'
-import { Button, Card, EmptyState, ErrorState, IconButton, Input, InteractiveButton, MenuItemButton, MenuPopover, Modal, Segmented, Select, Skeleton } from '../../components/ui'
+import { Button, Card, DocumentThumb, EmptyState, ErrorState, IconButton, Input, InteractiveButton, MenuItemButton, MenuPopover, Modal, PageHeader, Segmented, Select, Skeleton } from '../../components/ui'
 import { useDismissibleLayer } from '../../hooks/useDismissibleLayer'
 import { cn, relativeTime } from '../../lib/utils'
 
@@ -132,20 +132,18 @@ export default function DocumentsPage() {
 
   return (
     <div className="mx-auto max-w-[96rem] p-7 lg:p-10">
-      <header className="flex flex-wrap items-end justify-between gap-5">
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight">{filters.view === 'trash' ? 'Trash' : 'Documents'}</h1>
-          <p className="mt-2 text-sm text-muted">
-            {filters.view === 'trash' ? 'Restore documents you still need.' : 'Write, share, and shape ideas together.'}
-          </p>
-        </div>
-        {canCreate(user) && filters.view === 'active' && (
+      <PageHeader
+        tool="documents"
+        icon={FileText}
+        title={filters.view === 'trash' ? 'Trash' : 'Documents'}
+        description={filters.view === 'trash' ? 'Restore documents you still need.' : 'Write, share, and shape ideas together.'}
+        actions={canCreate(user) && filters.view === 'active' && (
           <Button onClick={() => setCreate(true)}>
             <FilePlus2 className="size-4" />
             New document
           </Button>
         )}
-      </header>
+      />
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <div className="relative min-w-60 flex-1">
           <Search className="absolute left-3 top-3 size-4 text-muted" />
@@ -216,7 +214,7 @@ export default function DocumentsPage() {
       ) : items.length ? (
         <>
           {display === 'grid' ? (
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+            <div className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-5">
               {items.map((doc, index) => (
                 <DocumentCard
                   key={doc.id}
@@ -316,14 +314,11 @@ function DocumentCard({
       className="group relative"
     >
       <Link to={`/documents/${doc.id}/edit`} className="block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
-        <Card interactive className="h-56 overflow-hidden">
-          <div className="h-24 border-b border-line bg-gradient-to-br from-brand-soft via-panel to-canvas p-4">
-            <FileText className="size-7 text-brand" />
-          </div>
+        <Card interactive>
+          <DocumentThumb excerpt={doc.excerpt} />
           <div className="p-4 pr-12">
-            <h2 className="truncate font-semibold group-hover:text-brand">{doc.title}</h2>
-            <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted">{doc.excerpt || 'A blank page ready for ideas.'}</p>
-            <p className="mt-3 text-[11px] text-muted">{relativeTime(doc.updatedAt)} · {doc.owner?.displayName ?? 'Owner'}</p>
+            <h2 className="truncate font-semibold">{doc.title}</h2>
+            <p className="mt-1 truncate text-xs text-muted">{doc.owner?.displayName ?? 'Owner'}, {relativeTime(doc.updatedAt)}</p>
           </div>
         </Card>
       </Link>
@@ -336,7 +331,7 @@ function DocumentCard({
           aria-expanded={menuOpen}
           aria-haspopup="menu"
           className={cn(
-            'absolute right-3 top-[7.2rem] bg-panel/90 text-muted shadow-sm transition-opacity hover:text-ink group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100',
+            'absolute right-3 top-[10.1rem] bg-panel/90 text-muted shadow-sm transition-opacity hover:text-ink group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100',
             menuOpen ? 'opacity-100' : 'opacity-0',
           )}
         >
@@ -347,7 +342,7 @@ function DocumentCard({
             doc={doc}
             canDuplicate={canDuplicate}
             onAction={onAction}
-            className="right-3 top-[9.4rem]"
+            className="right-3 top-[12.2rem]"
           />
         )}
       </div>
@@ -403,7 +398,7 @@ function DocumentTable({
     <Card className="mt-6 overflow-visible">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-line bg-canvas text-xs font-semibold uppercase tracking-wide text-muted">
+          <thead className="border-b border-line bg-canvas text-xs font-medium text-muted">
             <tr>
               <th scope="col" className="px-5 py-3">Name</th>
               <th scope="col" className="px-4 py-3">Owner</th>
@@ -451,7 +446,7 @@ function DocumentTableRow({
     <tr className="border-b border-line/70 last:border-0 hover:bg-canvas/60">
       <td className="px-5 py-3">
         <Link className="flex items-center gap-3 font-medium hover:text-brand" to={`/documents/${doc.id}/edit`}>
-          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-blue-500/10 text-blue-600"><FileText className="size-4" /></span>
+          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[var(--tool-soft)] text-[var(--tool-ink)]" data-tool="documents"><FileText className="size-4" /></span>
           <span className="max-w-md truncate">{doc.title}</span>
           {doc.isStarred && <Star className="size-3.5 shrink-0 fill-amber-400 text-amber-400" />}
         </Link>
@@ -548,7 +543,7 @@ function RenameModal({ document, onClose, onRename, pending }: { document: Docum
 
 function DocumentSkeleton({ view }: { view: View }) {
   return (
-    <div className={cn('mt-6 gap-4', view === 'grid' ? 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4' : 'space-y-2')}>
+    <div className={cn('mt-6 gap-4', view === 'grid' ? 'grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))]' : 'space-y-2')}>
       {Array.from({ length: 8 }).map((_, i) => (
         <Card key={i} className="p-4">
           <Skeleton className={view === 'grid' ? 'h-24 w-full' : 'h-10 w-full'} />
