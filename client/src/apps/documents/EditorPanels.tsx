@@ -25,7 +25,7 @@ function MentionSuggestions({
   })
   if (!mentionTerm || !mentionUsers.data?.items.length) return null
   return (
-    <div className="mt-1.5 rounded-lg border border-line bg-panel p-1 shadow-panel">
+    <div className="mt-1.5 rounded-lg border border-line bg-panel p-1 shadow-float">
       {mentionUsers.data.items.slice(0, 5).map((person) => (
         <InteractiveButton
           key={person.id}
@@ -143,7 +143,7 @@ export function CommentsPanel({
   if (!open) return null
 
   return (
-    <aside className="absolute inset-y-0 right-0 z-30 flex w-[23rem] max-w-[calc(100vw-1rem)] shrink-0 flex-col border-l border-line bg-panel shadow-panel no-print lg:static lg:shadow-none" aria-label="Comments">
+    <aside className="absolute inset-y-0 right-0 z-30 flex w-[23rem] max-w-[calc(100vw-1rem)] shrink-0 flex-col border-l border-line bg-panel shadow-float no-print lg:static lg:shadow-none" aria-label="Comments">
       <header className="flex items-center justify-between border-b border-line p-4">
         <div>
           <h2 className="font-semibold">Comments</h2>
@@ -472,7 +472,7 @@ export function VersionsPanel({
   if (!open) return null
 
   return (
-    <aside className="absolute inset-y-0 right-0 z-30 flex w-[23rem] max-w-[calc(100vw-1rem)] shrink-0 flex-col border-l border-line bg-panel shadow-panel no-print lg:static lg:shadow-none" aria-label="Version history">
+    <aside className="absolute inset-y-0 right-0 z-30 flex w-[23rem] max-w-[calc(100vw-1rem)] shrink-0 flex-col border-l border-line bg-panel shadow-float no-print lg:static lg:shadow-none" aria-label="Version history">
       <header className="flex items-center justify-between border-b border-line p-4">
         <div>
           <h2 className="font-semibold">Version history</h2>

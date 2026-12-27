@@ -20,7 +20,7 @@ export function ToastProvider({ children }: PropsWithChildren) {
     <div className="fixed bottom-5 right-5 z-[100] flex w-[min(24rem,calc(100vw-2rem))] flex-col gap-2" aria-live="polite" aria-atomic="false">
       <AnimatePresence initial={false}>
         {items.map((item) => <motion.div key={item.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: 20 }} transition={{ duration: .18 }}
-          className="flex items-start gap-3 rounded-xl border border-line bg-panel p-4 text-ink shadow-panel" role={item.tone === 'error' ? 'alert' : 'status'}>
+          className="flex items-start gap-3 rounded-xl border border-line bg-panel p-4 text-ink shadow-float" role={item.tone === 'error' ? 'alert' : 'status'}>
           {item.tone === 'error' ? <XCircle className="mt-0.5 size-5 shrink-0 text-danger" /> : <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-brand" />}
           <div className="min-w-0 flex-1"><p className="text-sm font-semibold">{item.title}</p>{item.description && <p className="mt-0.5 text-sm text-muted">{item.description}</p>}{item.action && <div className="mt-2">{item.action}</div>}</div>
           <IconButton label="Dismiss notification" size="icon-sm" onClick={() => dismiss(item.id)}><X className="size-4" /></IconButton>

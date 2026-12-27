@@ -28,7 +28,7 @@ export function EmptyState({
       <span className="mb-4 rounded-2xl bg-brand-soft p-3 text-brand">
         <Icon className="size-6" />
       </span>
-      <h2 className="font-semibold text-ink">{title}</h2>
+      <h2 className="font-display text-xl font-semibold text-ink">{title}</h2>
       <p className="mt-1 text-sm leading-6 text-muted">{description}</p>
       {action && <div className="mt-5">{action}</div>}
     </div>
@@ -49,7 +49,7 @@ export function ErrorState({
       <span className="mb-4 rounded-2xl bg-red-500/10 p-3 text-danger">
         <AlertTriangle className="size-6" />
       </span>
-      <h2 className="font-semibold text-ink">{title}</h2>
+      <h2 className="font-display text-xl font-semibold text-ink">{title}</h2>
       <p className="mt-1 text-sm leading-6 text-muted">{description ?? 'We could not load this content. Try again.'}</p>
       {retry && <Button className="mt-5" variant="secondary" onClick={retry}>Try again</Button>}
     </div>

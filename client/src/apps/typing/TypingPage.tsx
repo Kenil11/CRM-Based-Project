@@ -30,7 +30,7 @@ export default function TypingPage() {
     <div data-typing-test className="mx-auto max-w-5xl p-4 md:p-6 lg:p-10">
       <header className="relative mb-7 border-b border-line">
         <div className="flex min-h-16 items-center justify-between gap-2">
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Typing Test</h1>
+          <h1 className="font-display text-3xl font-bold leading-none sm:text-4xl">Typing Test</h1>
           {view === 'Solo' && <KeyboardScene ref={keyboard} className="typing-hero pointer-events-none w-[270px]" />}
         </div>
         <nav aria-label="Typing Test views" className="typing-menu -mb-px flex flex-wrap gap-6 text-sm">

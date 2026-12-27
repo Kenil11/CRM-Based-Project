@@ -318,7 +318,7 @@ function SpreadsheetWorkspace({ initial }: { initial: SpreadsheetDetail }) {
         <IconButton label="Back to spreadsheets" onClick={() => navigate('/spreadsheets')}>
           <ArrowLeft className="size-4" />
         </IconButton>
-        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">
+        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--tool-soft)] text-[var(--tool-ink)]" data-tool="spreadsheets">
           <Table2 className="size-4" />
         </span>
         <input

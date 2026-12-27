@@ -150,7 +150,7 @@ export function CommandPalette({ open, onClose, onNavigate }: { open: boolean; o
           <div className="space-y-3">
             {grouped.map((section) => (
               <div key={section.label}>
-                <p className="px-3 pb-1 text-[10px] font-bold uppercase tracking-[.14em] text-muted">{section.label}</p>
+                <p className="px-3 pb-1 text-xs font-medium text-muted">{section.label}</p>
                 {section.entries.map((item) => (
                   <InteractiveButton
                     key={`${item.path}-${item.index}`}

@@ -16,6 +16,11 @@
 }
 .ns-auth-header .ns-back { color: var(--copy); margin: 0; font-size: 14px; }
 .ns-auth-header .ns-back:hover { color: var(--purple); }
+/* Whichever header item sits over the violet stage turns white. */
+@media (min-width: 741px) {
+  .ns-auth[data-register=false] .ns-brand, .ns-auth[data-register=true] .ns-back { color: white; }
+  .ns-auth[data-register=true] .ns-back:hover { color: #ffc233; }
+}
 .ns-stage, .ns-form-panel {
   display: flex;
   flex-direction: column;
@@ -32,28 +37,18 @@
   gap: clamp(22px, 4vh, 52px);
   border-radius: 32px;
   background:
-    radial-gradient(ellipse at 78% 80%, #c6b6ff66, transparent 57%),
-    radial-gradient(ellipse at 25% 32%, #fff9, transparent 55%),
-    #ede9ff;
-}
-.dark .ns-stage { background: radial-gradient(ellipse at 56% 53%, #443085, transparent 78%), var(--wash); }
-.ns-stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(#715ac839 .85px, transparent 1px);
-  background-size: 20px 20px;
-  mask-image: linear-gradient(140deg, transparent 10%, black 35%, transparent 82%);
+    radial-gradient(ellipse at 50% 46%, #5a3bc4, transparent 66%),
+    hsl(254 58% 23%);
+  color: white;
 }
 .ns-stage .ns-art { width: min(92%, 63vh, 690px); }
 .ns-stage .ns-motion { right: 4%; }
 .ns-tagline { position: relative; text-align: center; width: 86%; }
-.ns-tagline p { font-size: clamp(26px, 2.5vw, 42px); font-weight: 700; letter-spacing: -.059em; }
-.ns-tagline p span { color: var(--purple); }
-.ns-tagline > span { color: var(--copy); font-size: 15px; line-height: 1.6; margin-top: 8px; display: block; }
+.ns-tagline p { font-family: "Gabarito Variable", sans-serif; font-size: clamp(30px, 3vw, 50px); font-weight: 700; line-height: 1.1; }
+.ns-tagline > span { color: #ffffffd1; font-size: 15px; line-height: 1.6; margin-top: 8px; display: block; }
 .ns-form-panel { padding: 90px 8% 48px; }
 .ns-form-content { width: min(100%, 407px); animation: ns-enter-right .65s cubic-bezier(.23,.75,.24,1) both; }
-.ns-form-content h1 { font-size: clamp(34px, 3.2vw, 46px); line-height: 1.13; letter-spacing: -.062em; font-weight: 700; }
+.ns-form-content h1 { font-size: clamp(34px, 3.2vw, 46px); line-height: 1.1; font-family: "Gabarito Variable", sans-serif; font-weight: 700; }
 .ns-form-content > p { color: var(--copy); font-size: 16px; letter-spacing: -.015em; line-height: 1.5; margin-top: 11px; }
 .ns-form-content form { display: grid; gap: 22px; margin-block: 34px 26px; }
 .ns-field { display: grid; gap: 8px; }

@@ -15,16 +15,17 @@ is_running() {
 }
 
 if is_running "$run_dir/server.pid" || is_running "$run_dir/client.pid"; then
-  echo "Northstar Workspace is already running. Run npm run stop first." >&2
+  echo "Northstar Workspace is already running. Run sh scripts/stop.sh first." >&2
   exit 1
 fi
 
-cd "$project_root"
-nohup npm run dev --workspace @northstar/server >"$log_dir/server.log" 2>&1 &
+cd "$project_root/server"
+nohup npm run dev >"$log_dir/server.log" 2>&1 &
 server_pid=$!
 echo "$server_pid" >"$run_dir/server.pid"
 
-nohup npm run dev --workspace @northstar/client >"$log_dir/client.log" 2>&1 &
+cd "$project_root/client"
+nohup npm run dev >"$log_dir/client.log" 2>&1 &
 client_pid=$!
 echo "$client_pid" >"$run_dir/client.pid"
 

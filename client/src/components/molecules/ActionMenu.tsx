@@ -18,7 +18,7 @@ export function MenuPopover({
       initial={{ opacity: 0, scale: 0.96, y: -4 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ type: 'spring', stiffness: 520, damping: 32, mass: 0.45 }}
-      className={cn('origin-top-right rounded-xl border border-line bg-panel p-1.5 text-sm shadow-panel', className)}
+      className={cn('origin-top-right rounded-xl border border-line bg-panel p-1.5 text-sm shadow-float', className)}
     >
       {children}
     </motion.div>

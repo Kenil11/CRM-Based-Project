@@ -125,7 +125,7 @@ export function SettingsDialog({ settings, room, onClose, apply }: Props) {
             </>}
           </div>
           <label className="grid gap-1">Custom text
-            <textarea className="min-h-20 rounded-lg border border-line bg-panel px-3 py-2 focus-visible:outline-brand"
+            <textarea aria-label="Custom text" className="min-h-20 rounded-lg border border-line bg-panel px-3 py-2 focus-visible:outline-brand"
               ref={custom} value={draft.customText} maxLength={2000} placeholder="Paste a passage to practice"
               onChange={e => update({ customText: e.target.value, mode: 'quote' })} />
           </label>

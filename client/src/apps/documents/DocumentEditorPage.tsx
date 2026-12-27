@@ -520,7 +520,7 @@ function EditorSession({ document, collab }: { document: DocumentDetail; collab:
         <IconButton label="Back to documents" onClick={() => navigate('/documents')}>
           <ArrowLeft className="size-4" />
         </IconButton>
-        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-blue-500/10 text-blue-600"><FileText className="size-4" /></span>
+        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--tool-soft)] text-[var(--tool-ink)]" data-tool="documents"><FileText className="size-4" /></span>
         <input
           value={title}
           readOnly={!editable}

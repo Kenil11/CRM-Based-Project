@@ -8,9 +8,7 @@ import { useAuth } from '../../core/auth'
 import { keys, queryClient } from '../../core/query'
 import { canCreate, canOwn, type DocumentDetail, type DocumentSummary, type Page } from '../../core/types'
 import { useToast } from '../../core/toast'
-import {
-  Button, Card, EmptyState, ErrorState, IconButton, Input, InteractiveButton, MenuItemButton, MenuPopover, Modal, Segmented, Select, Skeleton,
-} from '../../components/ui'
+import { BoardThumb, Button, Card, EmptyState, ErrorState, IconButton, Input, InteractiveButton, MenuItemButton, MenuPopover, Modal, PageHeader, Segmented, Select, Skeleton } from '../../components/ui'
 import { useDismissibleLayer } from '../../hooks/useDismissibleLayer'
 import { cn, relativeTime } from '../../lib/utils'
 import type { PaperTemplate } from './ink-types'
@@ -102,20 +100,18 @@ export default function WhiteboardsPage() {
 
   return (
     <div className="mx-auto max-w-[96rem] p-7 lg:p-10">
-      <header className="flex flex-wrap items-end justify-between gap-5">
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight">{view === 'trash' ? 'Whiteboard Trash' : 'Whiteboards'}</h1>
-          <p className="mt-2 text-sm text-muted">
-            {view === 'trash' ? 'Restore deleted notebooks back to your library.' : 'Multi-page digital ink notebooks & collaborative tablet canvases.'}
-          </p>
-        </div>
-        {canCreate(user) && view === 'active' && (
+      <PageHeader
+        tool="whiteboards"
+        icon={PenTool}
+        title={view === 'trash' ? 'Whiteboard Trash' : 'Whiteboards'}
+        description={view === 'trash' ? 'Restore deleted notebooks back to your library.' : 'Multi-page digital ink notebooks & collaborative tablet canvases.'}
+        actions={canCreate(user) && view === 'active' && (
           <Button onClick={() => setCreateOpen(true)}>
             <Plus className="size-4" />
             New whiteboard
           </Button>
         )}
-      </header>
+      />
 
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <Segmented
@@ -157,14 +153,14 @@ export default function WhiteboardsPage() {
       </div>
 
       {list.isLoading ? (
-        <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-7 grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-5">
           {Array.from({ length: 4 }).map((_, i) => (
             <Card key={i} className="p-4"><Skeleton className="size-10" /><Skeleton className="mt-6 h-4 w-2/3" /><Skeleton className="mt-3 h-3 w-1/2" /></Card>
           ))}
         </div>
       ) : items.length ? (
         <>
-          <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-7 grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-5">
             {items.map((board, index) => (
               <motion.div
                 key={board.id}
@@ -172,31 +168,26 @@ export default function WhiteboardsPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.18, delay: Math.min(index * 0.03, 0.2) }}
               >
-                <Card interactive className="group relative flex h-full flex-col p-4">
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="grid size-10 place-items-center rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-300">
-                      <PenTool className="size-5" />
-                    </span>
-                    <div className="flex items-center gap-1">
-                      {board.isStarred && <Star className="size-4 fill-amber-400 text-amber-400" aria-label="Starred" />}
-                      <BoardMenu
-                        board={board}
-                        view={view}
-                        open={menuId === board.id}
-                        canCreateItem={canCreate(user)}
-                        onToggle={() => setMenuId(menuId === board.id ? null : board.id)}
-                        onClose={() => setMenuId(null)}
-                        onAction={(type) => act.mutate({ type, board })}
-                      />
+                <Card interactive className="group relative h-full">
+                  <Link to={`/whiteboards/${board.id}/edit`} className="block h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+                    <BoardThumb excerpt={board.excerpt} />
+                    <div className="p-4 pr-12">
+                      <h2 className="truncate font-semibold">{board.title}</h2>
+                      <p className="mt-1 truncate text-xs text-muted">{board.owner?.displayName ?? 'Owner'}, {relativeTime(board.updatedAt)}</p>
+                      {board.activeCollaboratorCount > 0 && <p className="mt-3 text-xs font-medium text-emerald-700 dark:text-emerald-300">{board.activeCollaboratorCount} online</p>}
                     </div>
-                  </div>
-                  <Link to={`/whiteboards/${board.id}/edit`} className="mt-5 flex-1">
-                    <h2 className="truncate text-base font-semibold group-hover:text-brand">{board.title}</h2>
-                    <p className="mt-1 line-clamp-2 text-xs text-muted">{board.excerpt || 'Open canvas to ink, write notes, and add pages.'}</p>
                   </Link>
-                  <div className="mt-5 flex items-center justify-between text-xs text-muted">
-                    <span>{relativeTime(board.updatedAt)} · {board.owner?.displayName ?? 'Owner'}</span>
-                    {board.activeCollaboratorCount > 0 && <span className="text-emerald-600 dark:text-emerald-300">{board.activeCollaboratorCount} online</span>}
+                  {board.isStarred && <Star className="pointer-events-none absolute right-4 top-4 size-4 fill-amber-400 text-amber-500" aria-label="Starred" />}
+                  <div className="absolute right-3 top-[9.9rem]">
+                  <BoardMenu
+                    board={board}
+                    view={view}
+                    open={menuId === board.id}
+                    canCreateItem={canCreate(user)}
+                    onToggle={() => setMenuId(menuId === board.id ? null : board.id)}
+                    onClose={() => setMenuId(null)}
+                    onAction={(type) => act.mutate({ type, board })}
+                  />
                   </div>
                 </Card>
               </motion.div>
